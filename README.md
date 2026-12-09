@@ -4,57 +4,57 @@
 
 <h1 align="center">RON</h1>
 
-<p align="center"><em>تطبيق صغير على الموبايل، بيلمّ يومي كله في مكان واحد، وبيشتغل من غير نت.</em></p>
+<p align="center"><em>A small phone app that keeps my whole day in one place, and works with no internet.</em></p>
 
-## ليه عملته؟
+## Why I built it
 
-مهامي في مكان، والامتحانات في مكان تاني، والمصاريف في تطبيق، والأفكار في نوتس على التليفون. كل مرة كنت بفتح أربع حاجات عشان أعرف أنا ورايا إيه النهاردة.
+My tasks were in one place, exams in another, expenses in a third app, and ideas in notes on my phone. Every time I wanted to know what was actually ahead of me that day, I had to open four things.
 
-عملت RON عشان يبقى حاجة واحدة: أفتحها من الشاشة الرئيسية، أشوف اليوم، وأقفلها.
+I made RON so it would be one thing: open it from the home screen, see the day, close it.
 
-## بتعمل إيه
+## What it does
 
-- **Home**: دمية على النص، بتتنطط لما تدوسي عليها، وتحتها اللي وراك النهاردة.
-- **Tasks**: مهام بمواعيد، تعلّمي اللي خلص.
-- **Exams**: الامتحانات والمواد اللي وراها.
-- **Subjects**: المواد، وكل مادة معاها امتحاناتها.
-- **Money**: المصاريف، والفلوس اللي داخلة وخارجة.
-- **Ideas**: الأفكار والنوتس السريعة.
-- **Interns**: لستة الفرص والتدريبات، وبتقدري تضيفي فرصة بنفسك.
+- **Home**: a doll in the middle that bounces when you tap it, with what's ahead today underneath.
+- **Tasks**: tasks with due dates, tick off what's done.
+- **Exams**: exams, and the subject each one belongs to.
+- **Subjects**: the subjects, each with its exams.
+- **Money**: expenses, and the money that comes in and goes out.
+- **Ideas**: quick notes and ideas.
+- **Interns**: a list of internships and opportunities, and you can add your own.
 
-كل حاجة بتتسجل على التليفون نفسه (localStorage)، مفيش سيرفر ومفيش حساب ومفيش حاجة بتطلع من الجهاز.
+Everything is saved on the phone itself (localStorage). No server, no account, nothing leaves the device.
 
-وبتتثبت على الشاشة الرئيسية زي أي تطبيق، وبتفتح من غير نت بعد أول مرة.
+It installs to the home screen like any other app, and opens with no internet after the first load.
 
-## صور
+## Screenshots
 
-![الشاشة الرئيسية](shots/01-home.png)
+![Home](shots/01-home.png)
 
-![المهام](shots/02-tasks.png)
+![Tasks](shots/02-tasks.png)
 
-![الامتحانات](shots/03-exams.png)
+![Exams](shots/03-exams.png)
 
-![الفلوس](shots/04-money.png)
+![Money](shots/04-money.png)
 
-![الفرص](shots/05-internships.png)
+![Internships](shots/05-internships.png)
 
-## إزاي اتبنى
+## How it's built
 
-صفحة واحدة، من غير build step ومن غير أي framework:
+One page, with no build step and no framework:
 
-| الملف | بيعمل إيه |
+| File | What it does |
 | --- | --- |
-| `index.html` | كل شاشات التطبيق، والدمية مرسومة inline SVG |
-| `app.css` | الشكل والألوان |
-| `app.js` | المنطق والحفظ والتنبيهات |
-| `data/internships.js` | لستة الفرص، بتتعدل من مكان واحد |
-| `manifest.webmanifest` و `sw.js` | التثبيت على الشاشة الرئيسية والشغل أوفلاين |
-| `icon-192.png` و `icon-512.png` | أيقونة التطبيق |
+| `index.html` | every screen in the app, and the doll drawn as inline SVG |
+| `app.css` | the look and the colours |
+| `app.js` | the logic, saving, and reminders |
+| `data/internships.js` | the list of opportunities, edited from one place |
+| `manifest.webmanifest` and `sw.js` | installing to the home screen, and working offline |
+| `icon-192.png` and `icon-512.png` | the app icon |
 
-البيانات محفوظة في المتصفح تحت مفاتيح بتبدأ بـ `ron.v1.`، ومسح بيانات الموقع بيمسحها.
+The data lives in the browser under keys that start with `ron.v1.`, so clearing the site data clears it.
 
-**عن التنبيهات:** بتمشي بـ Notification API و service worker، وبتشتغل والتطبيق فاتح أو في الخلفية. لو التطبيق مقفول خالص مفيش تنبيه، ولما تفتحيه تاني بيوريكي اللي فات.
+**On reminders:** they use the Notification API and a service worker, and they work while the app is open or running in the background. If the app is fully closed there is no notification, and when you open it again it shows you what you missed.
 
-## مين ورا ده
+## Who's behind it
 
-طالبة سنة تانية ذكاء اصطناعي، بحب أعمل أدوات صغيرة لنفسي بدل ما أستنى حد يعملها. ده واحد منهم.
+Second-year AI student. I build small tools for myself instead of waiting for someone else to build them. This is one of them.
