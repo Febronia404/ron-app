@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;width:512px;height:512px;background:#FFD9E8;overflow:hidden}
+svg{display:block;width:512px;height:512px}
+</style></head><body>
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFEDF5"/><stop offset="1" stop-color="#FFA9CC"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6B3F35"/><stop offset="1" stop-color="#3D2321"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFBDD6"/><stop offset="1" stop-color="#FF8FBB"/>
+    </linearGradient>
+    <linearGradient id="earin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF9CC4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="268" r="215" fill="url(#glow)" opacity=".55"/>
+
+  <!-- curly hair -->
+  <g fill="url(#hair)">
+    <circle cx="256" cy="244" r="168"/>
+    <circle cx="256" cy="76" r="44"/><circle cx="192" cy="90" r="42"/><circle cx="320" cy="90" r="42"/>
+    <circle cx="142" cy="132" r="42"/><circle cx="370" cy="132" r="42"/>
+    <circle cx="108" cy="196" r="42"/><circle cx="404" cy="196" r="42"/>
+    <circle cx="100" cy="266" r="42"/><circle cx="412" cy="266" r="42"/>
+    <circle cx="126" cy="332" r="40"/><circle cx="386" cy="332" r="40"/>
+    <circle cx="172" cy="382" r="36"/><circle cx="340" cy="382" r="36"/>
+  </g>
+
+  <!-- face -->
+  <ellipse cx="256" cy="278" rx="124" ry="120" fill="#FFF8F3"/>
+
+  <!-- cat ears -->
+  <path d="M150 176 L172 60 L248 132 Z" fill="#FFC6DC"/>
+  <path d="M172 168 L186 100 L232 142 Z" fill="url(#earin)"/>
+  <path d="M362 176 L340 60 L264 132 Z" fill="#FFC6DC"/>
+  <path d="M340 168 L326 100 L280 142 Z" fill="url(#earin)"/>
+
+  <!-- band -->
+  <path d="M150 254 C 150 118 362 118 362 254" fill="none" stroke="#FFA2C8" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- eyes -->
+  <ellipse cx="206" cy="288" rx="26" ry="31" fill="#33242A"/>
+  <ellipse cx="306" cy="288" rx="26" ry="31" fill="#33242A"/>
+  <circle cx="196" cy="274" r="11" fill="#FFFFFF"/>
+  <circle cx="296" cy="274" r="11" fill="#FFFFFF"/>
+  <circle cx="217" cy="303" r="5" fill="#FFFFFF" opacity=".9"/>
+  <circle cx="317" cy="303" r="5" fill="#FFFFFF" opacity=".9"/>
+
+  <!-- blush -->
+  <ellipse cx="160" cy="332" rx="23" ry="14" fill="#FFB9D1"/>
+  <ellipse cx="352" cy="332" rx="23" ry="14" fill="#FFB9D1"/>
+
+  <!-- smile -->
+  <path d="M236 340q20 18 40 0" fill="none" stroke="#7E4E58" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- ear cups -->
+  <ellipse cx="126" cy="272" rx="44" ry="56" fill="url(#cup)"/>
+  <ellipse cx="126" cy="272" rx="22" ry="30" fill="#FFE7F2"/>
+  <ellipse cx="386" cy="272" rx="44" ry="56" fill="url(#cup)"/>
+  <ellipse cx="386" cy="272" rx="22" ry="30" fill="#FFE7F2"/>
+
+  <!-- bow -->
+  <g transform="translate(352 168) rotate(-16) scale(1.15)">
+    <path d="M0 0 C-16 -14 -34 -8 -34 4 C-34 16 -16 22 0 8 Z" fill="#FF7FAE"/>
+    <path d="M2 0 C18 -14 36 -8 36 4 C36 16 18 22 2 8 Z" fill="#FF7FAE"/>
+    <circle cx="1" cy="4" r="7" fill="#F5629A"/>
+  </g>
+</svg>
+</body></html>
