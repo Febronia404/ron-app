@@ -11,16 +11,6 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  // Data files change often (internships are added daily), so try the network
-  // first and fall back to the cached copy when offline.
-  if (new URL(req.url).pathname.indexOf('/data/') !== -1) {
-    e.respondWith(fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy));
-      return res;
-    }).catch(() => caches.match(req)));
-    return;
-  }
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
     const copy = res.clone();
     caches.open(CACHE).then((c) => c.put(req, copy));
