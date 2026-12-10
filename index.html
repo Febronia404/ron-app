@@ -260,10 +260,16 @@
         <p class="sub" id="expenseMonth">This month</p>
       </div>
       <div class="money-card" id="moneyCard"></div>
-      <form class="add-row" id="expenseForm">
-        <input id="expenseAmount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Amount" required>
-        <input id="expenseNote" type="text" placeholder="Note (optional)" maxlength="60" autocomplete="off">
-        <button class="btn-add" type="submit" aria-label="Add expense">+</button>
+      <form class="add-row expense-add" id="expenseForm">
+        <div class="pay-toggle" id="payToggle" role="group" aria-label="Paid with">
+          <button type="button" class="pay-opt is-on" data-pay="cash" aria-pressed="true">Cash</button>
+          <button type="button" class="pay-opt" data-pay="visa" aria-pressed="false">Visa</button>
+        </div>
+        <div class="add-line">
+          <input id="expenseAmount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Amount" required>
+          <input id="expenseNote" type="text" placeholder="Note (optional)" maxlength="60" autocomplete="off">
+          <button class="btn-add" type="submit" aria-label="Add expense">+</button>
+        </div>
       </form>
       <div id="expenseList"></div>
       <p class="empty" id="expensesEmpty">No expenses logged yet.</p>
@@ -287,6 +293,13 @@
         <h2>Internships</h2>
         <p class="sub" id="internCount">Nearest deadline first</p>
       </div>
+      <div class="intern-filters" id="internFilters" role="group" aria-label="Filter opportunities">
+        <button type="button" class="ifilter is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="ifilter" data-filter="online" aria-pressed="false">Online</button>
+        <button type="button" class="ifilter" data-filter="offline" aria-pressed="false">Offline</button>
+        <button type="button" class="ifilter" data-filter="egypt" aria-pressed="false">Egypt</button>
+        <button type="button" class="ifilter" data-filter="abroad" aria-pressed="false">Abroad</button>
+      </div>
       <button class="add-toggle" id="internToggle" type="button">+ Add one myself</button>
       <form class="add-card is-hidden" id="internForm">
         <label class="field">
@@ -307,6 +320,22 @@
           <span>Note</span>
           <input id="internNote" type="text" maxlength="90" placeholder="One line: why it fits">
         </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Where</span>
+            <select id="internMode">
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Country</span>
+            <select id="internPlace">
+              <option value="egypt">Egypt</option>
+              <option value="abroad">Abroad</option>
+            </select>
+          </label>
+        </div>
         <label class="field">
           <span>Link</span>
           <input id="internLink" type="url" inputmode="url" placeholder="https://...">
@@ -351,6 +380,7 @@
   </nav>
 
 </div>
+<script src="data/seed-tasks.js"></script>
 <script src="data/internships.js"></script>
 <script src="app.js"></script>
 </body>
