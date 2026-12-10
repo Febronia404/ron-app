@@ -180,6 +180,16 @@
         <h2>My Tasks</h2>
         <p class="sub" id="tasksCount">0 of 0 done</p>
       </div>
+      <div class="day-bar">
+        <div class="day-top">
+          <button class="day-all" id="taskAllBtn" type="button">All</button>
+          <div class="day-week">
+            <button class="day-nav" id="taskPrevWeek" type="button" aria-label="Previous week">&#8249;</button>
+            <button class="day-nav" id="taskNextWeek" type="button" aria-label="Next week">&#8250;</button>
+          </div>
+        </div>
+        <div class="day-chips" id="dayChips" aria-label="Days"></div>
+      </div>
       <form class="add-row" id="taskForm">
         <input id="taskInput" type="text" placeholder="What needs doing?" autocomplete="off" maxlength="90">
         <button class="btn-add" type="submit" aria-label="Add task">+</button>

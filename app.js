@@ -196,10 +196,70 @@
   var taskList = document.getElementById('taskList');
   var tasksCount = document.getElementById('tasksCount');
   var tasksEmpty = document.getElementById('tasksEmpty');
+  var dayChips = document.getElementById('dayChips');
+  var taskAllBtn = document.getElementById('taskAllBtn');
+
+  /* A task can belong to one day: t.date = 'YYYY-MM-DD'. Tasks saved before
+     days existed have no date; they show in All and never inside a day. */
+  function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function todayKey() { return dayKey(new Date()); }
+  function dayLabel(ds) {
+    var n = daysUntil(ds);
+    if (n === 0) return 'Today';
+    if (n === 1) return 'Tomorrow';
+    if (n === -1) return 'Yesterday';
+    var d = parseLocal(ds);
+    return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()];
+  }
+  /* null = the full list (All), otherwise the day being looked at. A day
+     remembered from an earlier session opens as today instead of going stale. */
+  var taskView = load('taskView', null);
+  if (taskView === 'all') taskView = null;
+  if (taskView && taskView < todayKey()) taskView = todayKey();
+  var weekStart = (function () {
+    var base = taskView ? parseLocal(taskView) : new Date();
+    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+    d.setDate(d.getDate() - d.getDay());
+    return d;
+  })();
+
+  function setTaskView(v) { taskView = v; save('taskView', v); renderTasks(); }
+  function shiftWeek(n) {
+    weekStart = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + n * 7);
+    renderTasks();
+  }
+
+  function renderDayBar() {
+    dayChips.textContent = '';
+    taskAllBtn.classList.toggle('is-on', !taskView);
+    taskAllBtn.setAttribute('aria-pressed', taskView ? 'false' : 'true');
+    var tk = todayKey();
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + i);
+      var key = dayKey(d);
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'day-chip' + (taskView === key ? ' is-on' : '') + (key === tk ? ' is-today' : '');
+      chip.setAttribute('aria-pressed', taskView === key ? 'true' : 'false');
+      chip.setAttribute('aria-label', DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]);
+      var wd = document.createElement('span');
+      wd.className = 'day-wd'; wd.textContent = DAYS[d.getDay()].slice(0, 2);
+      var num = document.createElement('b');
+      num.className = 'day-num'; num.textContent = String(d.getDate());
+      chip.appendChild(wd); chip.appendChild(num);
+      chip.addEventListener('click', (function (k) { return function () { setTaskView(k); }; })(key));
+      dayChips.appendChild(chip);
+    }
+  }
+  taskAllBtn.addEventListener('click', function () { setTaskView(null); });
+  document.getElementById('taskPrevWeek').addEventListener('click', function () { shiftWeek(-1); });
+  document.getElementById('taskNextWeek').addEventListener('click', function () { shiftWeek(1); });
 
   function renderTasks() {
+    var isDay = !!taskView;
+    var rows = isDay ? state.tasks.filter(function (t) { return t.date === taskView; }) : state.tasks;
     taskList.textContent = '';
-    state.tasks.forEach(function (t) {
+    rows.forEach(function (t) {
       var li = document.createElement('li');
       if (t.done) li.className = 'done';
       var btn = document.createElement('button');
@@ -212,12 +272,26 @@
       var span = document.createElement('span');
       span.className = 'item-text'; span.textContent = t.text; span.title = 'Tap to edit';
       span.addEventListener('click', function () {
-        inlineEdit(li, [{ key: 'text', value: t.text, aria: 'Task text' }], function (inp) {
-          if (inp) { var v = inp.text.value.trim(); if (v) { t.text = v; save('tasks', state.tasks); } }
+        inlineEdit(li, [
+          { key: 'text', value: t.text, aria: 'Task text' },
+          { key: 'date', type: 'date', value: t.date || '', aria: 'Task day' }
+        ], function (inp) {
+          if (inp) {
+            var v = inp.text.value.trim();
+            if (v) t.text = v;
+            t.date = inp.date.value || null;
+            save('tasks', state.tasks);
+          }
           renderTasks();
         });
       });
       body.appendChild(span);
+      if (!isDay && t.date) {
+        var dayTag = document.createElement('span');
+        dayTag.className = 'task-day';
+        dayTag.textContent = dayLabel(t.date);
+        body.appendChild(dayTag);
+      }
       if (t.remindAt) {
         var meta = document.createElement('span');
         meta.className = 'task-meta';
@@ -252,15 +326,24 @@
       li.appendChild(btn); li.appendChild(body); li.appendChild(bell); li.appendChild(del);
       taskList.appendChild(li);
     });
-    var done = state.tasks.filter(function (t) { return t.done; }).length;
-    tasksCount.textContent = done + ' of ' + state.tasks.length + ' done \u00B7 tap a task to edit';
-    tasksEmpty.hidden = state.tasks.length > 0;
+    var done = rows.filter(function (t) { return t.done; }).length;
+    if (isDay) {
+      tasksCount.textContent = done + ' of ' + rows.length + ' done \u00B7 ' + dayLabel(taskView);
+      taskInput.placeholder = 'Add for ' + dayLabel(taskView);
+    } else {
+      tasksCount.textContent = done + ' of ' + state.tasks.length + ' done \u00B7 tap a task to edit';
+      taskInput.placeholder = 'What needs doing?';
+    }
+    tasksEmpty.textContent = isDay ? 'Nothing for this day yet. Add one above.' : 'Nothing here yet. Add your first task above.';
+    tasksEmpty.hidden = rows.length > 0;
+    renderDayBar();
   }
   taskForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = taskInput.value.trim();
     if (!v) return;
-    state.tasks.unshift({ id: uid(), text: v, done: false, ts: Date.now() });
+    var day = taskView || todayKey();
+    state.tasks.unshift({ id: uid(), text: v, done: false, ts: Date.now(), date: day });
     save('tasks', state.tasks); taskInput.value = ''; renderTasks();
   });
 
