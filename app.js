@@ -49,6 +49,14 @@
     state.subjects.forEach(function (s) {
       if (s.name === 'Information Retrieval') { s.name = 'Information Retrieval & Web Search'; migrated = true; }
       if (!s.id) { s.id = uid(); migrated = true; }
+      /* an old percentage above zero carries over as solved out of 100 */
+      if (typeof s.total !== 'number' && typeof s.solved !== 'number') {
+        if (typeof s.pct === 'number' && s.pct > 0) { s.total = 100; s.solved = Math.round(s.pct); }
+        else { s.total = null; s.solved = 0; }
+        migrated = true;
+      }
+      if (typeof s.total !== 'number') s.total = null;
+      if (typeof s.solved !== 'number') s.solved = 0;
     });
     if (migrated) save('subjects', state.subjects);
   }
@@ -454,32 +462,39 @@
   var subjectForm = document.getElementById('subjectForm');
   var subjectInput = document.getElementById('subjectInput');
 
+  /* A subject keeps two numbers: a total (how much there is) and how much of it
+     is solved. The bar fills from solved over total. Older builds stored a
+     single percentage (s.pct); a subject with a percentage above zero becomes
+     total 100 and solved equal to that percentage, so her bar looks the same as
+     before, and a subject left at 0 starts with no total set. Nothing else on
+     the subject is touched and the key stays ron.v1.subjects. */
+  function totalOf(s) { return (typeof s.total === 'number' && s.total > 0) ? s.total : null; }
+  function solvedOf(s) { return (typeof s.solved === 'number' && s.solved > 0) ? s.solved : 0; }
+  function fillPct(s) {
+    var t = totalOf(s);
+    if (!t) return 0;
+    var p = Math.round(solvedOf(s) / t * 100);
+    return p > 100 ? 100 : (p < 0 ? 0 : p);
+  }
+  function stepSolved(s, by) {
+    var t = totalOf(s), v = solvedOf(s) + by;
+    if (v < 0) v = 0;
+    if (t && v > t) v = t;
+    s.solved = v;
+    save('subjects', state.subjects);
+    renderSubjects();
+  }
+
   function renderSubjects() {
     subjectList.textContent = '';
     state.subjects.forEach(function (s) {
       var card = document.createElement('div');
       card.className = 'subject-card';
+
       var top = document.createElement('div');
       top.className = 'subject-top';
       var name = document.createElement('div');
       name.className = 'subject-name'; name.textContent = s.name; name.title = 'Tap to rename';
-      var pct = document.createElement('div');
-      pct.className = 'subject-pct'; pct.textContent = s.pct + '%';
-      top.appendChild(name); top.appendChild(pct);
-      var range = document.createElement('input');
-      range.type = 'range'; range.min = '0'; range.max = '100'; range.step = '5'; range.value = String(s.pct);
-      range.setAttribute('aria-label', s.name + ' progress');
-      range.style.setProperty('--fill', s.pct + '%');
-      range.addEventListener('input', function () {
-        s.pct = +range.value; pct.textContent = s.pct + '%';
-        range.style.setProperty('--fill', s.pct + '%'); save('subjects', state.subjects);
-      });
-      var foot = document.createElement('div');
-      foot.className = 'subject-foot';
-      var link = document.createElement('a');
-      link.className = 'practice';
-      link.href = PRACTICE_URL; link.target = '_blank'; link.rel = 'noopener noreferrer';
-      link.textContent = 'Practice \u2197';
       var del = document.createElement('button');
       del.className = 'del tiny'; del.type = 'button'; del.textContent = '\u00D7';
       del.setAttribute('aria-label', 'Remove subject');
@@ -487,14 +502,109 @@
         state.subjects = state.subjects.filter(function (x) { return x.id !== s.id; });
         save('subjects', state.subjects); renderSubjects();
       });
-      foot.appendChild(link); foot.appendChild(del);
+      top.appendChild(name); top.appendChild(del);
+
+      var nums = document.createElement('div');
+      nums.className = 'subject-nums';
+      var t = totalOf(s);
+      var totalBox = document.createElement('button');
+      totalBox.type = 'button';
+      totalBox.className = 'snum' + (t ? '' : ' is-unset');
+      totalBox.setAttribute('aria-label', s.name + ' total');
+      totalBox.title = 'Tap to change';
+      var tl = document.createElement('span');
+      tl.className = 'snum-label'; tl.textContent = 'Total';
+      var tv = document.createElement('span');
+      tv.className = 'snum-val'; tv.textContent = t ? String(t) : 'Set';
+      totalBox.appendChild(tl); totalBox.appendChild(tv);
+      totalBox.addEventListener('click', function () {
+        inlineEdit(card, [{ key: 'total', type: 'number', value: t ? String(t) : '', aria: 'Total' }], function (box) {
+          if (box) {
+            var v = parseFloat(box.total.value);
+            s.total = (isFinite(v) && v > 0) ? Math.round(v) : null;
+            if (s.solved > (s.total || Infinity)) s.solved = s.total;
+            save('subjects', state.subjects);
+          }
+          renderSubjects();
+        });
+      });
+
+      var solvedBox = document.createElement('button');
+      solvedBox.type = 'button';
+      solvedBox.className = 'snum';
+      solvedBox.setAttribute('aria-label', s.name + ' solved');
+      solvedBox.title = 'Tap to change';
+      var sl = document.createElement('span');
+      sl.className = 'snum-label'; sl.textContent = 'Solved';
+      var sv = document.createElement('span');
+      sv.className = 'snum-val'; sv.textContent = String(solvedOf(s));
+      solvedBox.appendChild(sl); solvedBox.appendChild(sv);
+      solvedBox.addEventListener('click', function () {
+        inlineEdit(card, [{ key: 'solved', type: 'number', value: String(solvedOf(s)), aria: 'Solved' }], function (box) {
+          if (box) {
+            var v = parseFloat(box.solved.value);
+            if (isFinite(v) && v >= 0) {
+              var tt = totalOf(s);
+              s.solved = Math.round(v);
+              if (tt && s.solved > tt) s.solved = tt;
+            }
+            save('subjects', state.subjects);
+          }
+          renderSubjects();
+        });
+      });
+      nums.appendChild(totalBox); nums.appendChild(solvedBox);
+
+      var row = document.createElement('div');
+      row.className = 'subject-bar-row';
+      var minus = document.createElement('button');
+      minus.type = 'button'; minus.className = 'step'; minus.textContent = '\u2212';
+      minus.setAttribute('aria-label', 'One less solved');
+      minus.disabled = solvedOf(s) <= 0;
+      minus.addEventListener('click', function () { stepSolved(s, -1); });
+      var bar = document.createElement('div');
+      bar.className = 'subject-bar';
+      var fill = document.createElement('div');
+      fill.className = 'subject-fill';
+      fill.style.width = fillPct(s) + '%';
+      bar.appendChild(fill);
+      var plus = document.createElement('button');
+      plus.type = 'button'; plus.className = 'step'; plus.textContent = '+';
+      plus.setAttribute('aria-label', 'One more solved');
+      plus.disabled = !!t && solvedOf(s) >= t;
+      plus.addEventListener('click', function () { stepSolved(s, 1); });
+      row.appendChild(minus); row.appendChild(bar);
+      if (t) {
+        var pc = document.createElement('span');
+        pc.className = 'subject-pct'; pc.textContent = fillPct(s) + '%';
+        row.appendChild(pc);
+      }
+      row.appendChild(plus);
+
+      card.appendChild(top); card.appendChild(nums); card.appendChild(row);
+
+      if (!t) {
+        var hint = document.createElement('p');
+        hint.className = 'subject-hint';
+        hint.textContent = 'Set a total to see progress.';
+        card.appendChild(hint);
+      }
+
+      var foot = document.createElement('div');
+      foot.className = 'subject-foot';
+      var link = document.createElement('a');
+      link.className = 'practice';
+      link.href = PRACTICE_URL; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.textContent = 'Practice \u2197';
+      foot.appendChild(link);
+      card.appendChild(foot);
+
       name.addEventListener('click', function () {
         inlineEdit(card, [{ key: 'name', value: s.name, aria: 'Subject name' }], function (inp) {
           if (inp) { var v = inp.name.value.trim(); if (v) { s.name = v; save('subjects', state.subjects); } }
           renderSubjects();
         });
       });
-      card.appendChild(top); card.appendChild(range); card.appendChild(foot);
       subjectList.appendChild(card);
     });
   }
