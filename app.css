@@ -299,6 +299,28 @@ input[type=range]::-moz-range-thumb{width:20px; height:20px; border-radius:50%; 
 .budget-form input{max-width:180px}
 .money-hint{margin:10px 0 0; font-size:11.5px; font-weight:600; color:var(--ink-soft); line-height:1.45}
 .money-sub{margin:10px 0 0; font-size:11.5px; font-weight:700; color:var(--ink-soft)}
+.figures.is-two{grid-template-columns:repeat(2,1fr)}
+.figures.is-totals{margin-top:8px}
+.fig.bal{font:inherit; color:inherit; cursor:pointer; width:100%; padding:9px 6px 8px}
+.fig.bal .fig-value{font-size:17px}
+.fig.bal.is-unset .fig-value{font-size:14px; color:var(--pink-600)}
+.fig.bal .bal-left{display:block; margin-top:2px; font-size:10px; font-weight:700; color:var(--ink-soft);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fig.bal:active{background:var(--pink-100)}
+.budget-form.is-two{display:grid; grid-template-columns:1fr 1fr auto; gap:8px}
+.budget-form.is-two input{max-width:none; min-width:0}
+.expense-add{display:block}
+.add-line{display:flex; gap:9px; align-items:center}
+.pay-toggle{display:flex; gap:6px; margin:0 0 9px; padding:3px; border-radius:999px;
+  background:#FFF2F8; border:1.5px solid var(--pink-200)}
+.pay-opt{flex:1 1 0; border:none; background:transparent; font-family:inherit; font-weight:800; font-size:12px;
+  letter-spacing:.3px; color:var(--ink-soft); padding:7px 0; border-radius:999px; cursor:pointer}
+.pay-opt.is-on{background:linear-gradient(160deg,var(--pink-400),var(--pink-600)); color:#fff;
+  box-shadow:0 4px 10px rgba(240,78,140,.28)}
+.pay-opt[data-pay=visa].is-on{background:linear-gradient(160deg,#B79BF0,#8F6BD8); box-shadow:0 4px 10px rgba(143,107,216,.28)}
+.pay{display:inline-block; margin-left:6px; font-size:9.5px; font-weight:800; letter-spacing:.4px; padding:2px 7px;
+  border-radius:999px; background:#FFE1EC; color:var(--pink-600); vertical-align:middle}
+.pay.is-visa{background:var(--lav-100); color:#7A5CB8}
 .exp-group{margin-top:16px}
 .exp-group-head{display:flex; justify-content:space-between; align-items:baseline; font-size:10.5px; font-weight:800;
   letter-spacing:.6px; text-transform:uppercase; color:var(--ink-soft); margin:0 4px 7px}
@@ -323,6 +345,15 @@ input[type=range]::-moz-range-thumb{width:20px; height:20px; border-radius:50%; 
 .add-toggle{width:100%; border:1.5px dashed var(--pink-300); background:rgba(255,255,255,.7); color:var(--pink-600);
   font-weight:800; font-size:12.5px; padding:11px; border-radius:16px; cursor:pointer; margin-bottom:12px}
 .add-card.is-hidden{display:none}
+.intern-filters{display:flex; flex-wrap:wrap; gap:5px; padding:2px 0 4px; margin-bottom:10px}
+.ifilter{flex:0 0 auto; border:1.5px solid var(--pink-200); background:rgba(255,255,255,.8); color:var(--ink-soft);
+  font-family:inherit; font-weight:800; font-size:11px; letter-spacing:.2px; padding:6px 11px; border-radius:999px; cursor:pointer}
+.ifilter.is-on{background:linear-gradient(160deg,var(--pink-400),var(--pink-600)); border-color:transparent; color:#fff;
+  box-shadow:0 5px 12px rgba(240,78,140,.26)}
+.tag{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.4px; padding:3px 9px; border-radius:999px;
+  background:var(--lav-100); color:#7A5CB8}
+.tag.is-offline{background:var(--pink-100); color:var(--pink-600)}
+.tag.is-place{background:var(--mint); color:#2F7A62}
 .intern-list{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:11px}
 .intern-list li{background:rgba(255,255,255,.94); border:1.5px solid var(--pink-200); border-radius:20px;
   padding:13px 14px 12px; box-shadow:var(--shadow-sm); animation:fadeUp .22s ease both}
