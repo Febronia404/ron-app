@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RON</title>
+<meta name="theme-color" content="#FFE6F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RON">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-heart">&#9825;</span> RON</div>
+    <div class="today" id="todayLabel"></div>
+  </header>
+
+  <main id="screens">
+
+    <section class="screen is-active" id="screen-home" data-screen="home">
+      <div class="home-stage">
+        <div class="floaties" aria-hidden="true">
+          <span style="--x:10%;--y:24%;--s:17px;--d:8s;--r:-12deg">&#9825;</span>
+          <span style="--x:83%;--y:16%;--s:19px;--d:9.5s;--r:8deg">&#9829;</span>
+          <span style="--x:13%;--y:64%;--s:15px;--d:9s;--r:16deg">&#10047;</span>
+          <span style="--x:85%;--y:60%;--s:14px;--d:10.5s;--r:-6deg">&#10022;</span>
+        </div>
+        <div class="doll-wrap" id="dollWrap" role="button" tabindex="0" aria-label="Tap the doll">
+          <svg class="doll-svg" viewBox="0 0 320 440" aria-hidden="true">
+            <defs>
+              <linearGradient id="gHoodie" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFC9DD"/><stop offset="1" stop-color="#FF9AC1"/>
+              </linearGradient>
+              <linearGradient id="gEar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#FFC6DE"/><stop offset="1" stop-color="#FF7FB2"/>
+              </linearGradient>
+              <linearGradient id="gCup" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FFBDD6"/><stop offset="1" stop-color="#FF91BC"/>
+              </linearGradient>
+              <linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFF9F4"/><stop offset="1" stop-color="#FFE8DB"/>
+              </linearGradient>
+              <linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#63392F"/><stop offset="0.5" stop-color="#4E2C26"/><stop offset="1" stop-color="#3A211F"/>
+              </linearGradient>
+              <linearGradient id="gLegs" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#453E4C"/><stop offset="1" stop-color="#332E3A"/>
+              </linearGradient>
+              <radialGradient id="gGlow" cx="0.5" cy="0.7" r="0.6">
+                <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFC6DE"/>
+              </radialGradient>
+            </defs>
+
+            <g id="doll">
+              <!-- hair: frame around the face -->
+              <g fill="url(#gHair)">
+                <ellipse cx="160" cy="150" rx="101" ry="99"/>
+                <circle cx="112" cy="74" r="26"/><circle cx="160" cy="62" r="27"/><circle cx="208" cy="74" r="26"/>
+                <circle cx="70" cy="126" r="30"/><circle cx="56" cy="176" r="29"/><circle cx="64" cy="224" r="27"/>
+                <circle cx="86" cy="262" r="24"/><circle cx="112" cy="292" r="20"/>
+                <circle cx="250" cy="126" r="30"/><circle cx="264" cy="176" r="29"/><circle cx="256" cy="224" r="27"/>
+                <circle cx="234" cy="262" r="24"/><circle cx="208" cy="292" r="20"/>
+                <!-- one lock falling past each shoulder -->
+                <path d="M120 206 C 96 238 82 282 88 314 C 92 332 112 334 118 316 C 128 288 126 244 128 210 Z"/>
+                <circle cx="101" cy="322" r="14"/>
+                <path d="M200 206 C 224 238 238 282 232 314 C 228 332 208 334 202 316 C 192 288 194 244 192 210 Z"/>
+                <circle cx="219" cy="322" r="14"/>
+              </g>
+              <g fill="none" stroke="#8A5A48" stroke-width="4" stroke-linecap="round" opacity=".38">
+                <path d="M60 172q12 22 4 44"/><path d="M260 172q-12 22-4 44"/>
+                <path d="M114 72q18-6 34-2"/><path d="M176 68q18-4 34 2"/>
+                <path d="M104 236q-4 30 2 56"/><path d="M216 236q4 30-2 56"/>
+              </g>
+
+              <!-- face -->
+              <ellipse cx="160" cy="160" rx="80" ry="80" fill="url(#gSkin)"/>
+
+              <!-- fringe + face-framing curls -->
+              <g fill="url(#gHair)">
+                <circle cx="124" cy="92" r="27"/><circle cx="160" cy="84" r="29"/><circle cx="196" cy="92" r="27"/>
+                <circle cx="86" cy="148" r="17"/><circle cx="234" cy="148" r="17"/>
+                <circle cx="90" cy="192" r="14"/><circle cx="230" cy="192" r="14"/>
+              </g>
+
+              <!-- headphone band -->
+              <path d="M56 176 C 56 50 264 50 264 176" fill="none" stroke="#FFB0CE" stroke-width="15" stroke-linecap="round"/>
+              <path d="M64 172 C 64 62 256 62 256 172" fill="none" stroke="#FFE4F0" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+
+              <!-- cat ears with soft glow -->
+              <g stroke-linejoin="round">
+                <path d="M102 92 L112 40 L152 74 Z" fill="#FFC6DC" stroke="#FFC6DC" stroke-width="7"/>
+                <path d="M114 84 L120 56 L140 72 Z" fill="url(#gEar)"/>
+                <path d="M116 80 L120 62 L132 72 Z" fill="url(#gGlow)" opacity=".8"/>
+                <path d="M218 92 L208 40 L168 74 Z" fill="#FFC6DC" stroke="#FFC6DC" stroke-width="7"/>
+                <path d="M206 84 L200 56 L180 72 Z" fill="url(#gEar)"/>
+                <path d="M204 80 L200 62 L188 72 Z" fill="url(#gGlow)" opacity=".8"/>
+              </g>
+
+              <!-- eyes: big and glossy -->
+              <g id="eyes">
+                <ellipse cx="134" cy="172" rx="16.5" ry="20" fill="#3A2A2C"/>
+                <ellipse cx="186" cy="172" rx="16.5" ry="20" fill="#3A2A2C"/>
+                <ellipse cx="134" cy="180" rx="11" ry="10" fill="#5A3C42" opacity=".5"/>
+                <ellipse cx="186" cy="180" rx="11" ry="10" fill="#5A3C42" opacity=".5"/>
+                <circle cx="127" cy="163" r="6.8" fill="#FFFFFF"/>
+                <circle cx="179" cy="163" r="6.8" fill="#FFFFFF"/>
+                <circle cx="140" cy="181" r="3.2" fill="#FFFFFF" opacity=".9"/>
+                <circle cx="192" cy="181" r="3.2" fill="#FFFFFF" opacity=".9"/>
+                <circle cx="131" cy="176" r="2.4" fill="#FFD3E4" opacity=".85"/>
+                <circle cx="183" cy="176" r="2.4" fill="#FFD3E4" opacity=".85"/>
+              </g>
+              <g stroke="#5B3630" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".65">
+                <path d="M122 148q12-6 24-1"/><path d="M174 147q12-5 24 1"/>
+              </g>
+
+              <!-- blush -->
+              <ellipse cx="108" cy="196" rx="14" ry="9" fill="#FFBBD3" opacity=".95"/>
+              <ellipse cx="212" cy="196" rx="14" ry="9" fill="#FFBBD3" opacity=".95"/>
+              <path d="M108 192c-3 2-4 5 0 6 4-1 3-4 0-6z" fill="#FF7FAE"/>
+              <path d="M212 192c-3 2-4 5 0 6 4-1 3-4 0-6z" fill="#FF7FAE"/>
+
+              <!-- tiny smile -->
+              <path d="M153 205q7 8 14 0" fill="none" stroke="#8A5560" stroke-width="3.4" stroke-linecap="round"/>
+
+              <!-- ear cups -->
+              <ellipse cx="56" cy="176" rx="26" ry="34" fill="url(#gCup)"/>
+              <ellipse cx="56" cy="176" rx="13" ry="20" fill="#FFE7F2"/>
+              <ellipse cx="264" cy="176" rx="26" ry="34" fill="url(#gCup)"/>
+              <ellipse cx="264" cy="176" rx="13" ry="20" fill="#FFE7F2"/>
+
+              <!-- bow on one side -->
+              <g transform="translate(214 94) rotate(-14)">
+                <path d="M0 0 C-16 -14 -34 -8 -34 4 C-34 16 -16 22 0 8 Z" fill="#FF8FBB"/>
+                <path d="M2 0 C18 -14 36 -8 36 4 C36 16 18 22 2 8 Z" fill="#FF8FBB"/>
+                <circle cx="1" cy="4" r="6.8" fill="#FF6FA5"/>
+              </g>
+
+              <!-- legs -->
+              <rect x="133" y="344" width="25" height="62" rx="10" fill="url(#gLegs)"/>
+              <rect x="162" y="344" width="25" height="62" rx="10" fill="url(#gLegs)"/>
+              <rect x="122" y="396" width="38" height="22" rx="10" fill="#FFB6D5"/>
+              <rect x="160" y="396" width="38" height="22" rx="10" fill="#FFB6D5"/>
+              <rect x="124" y="410" width="34" height="7" rx="3.5" fill="#FFF6FA"/>
+              <rect x="162" y="410" width="34" height="7" rx="3.5" fill="#FFF6FA"/>
+
+              <!-- hoodie -->
+              <ellipse cx="160" cy="248" rx="42" ry="13" fill="#FF9BC0"/>
+              <path d="M128 252 C 134 240 186 240 192 252 L 198 344 C 199 352 193 356 185 356 L 135 356 C 127 356 121 352 122 344 Z" fill="url(#gHoodie)"/>
+              <path d="M130 254 C 116 258 104 278 100 300 C 98 310 105 318 114 315 C 124 311 131 296 134 286 Z" fill="#FFB1CE"/>
+              <path d="M190 254 C 204 258 216 278 220 300 C 222 310 215 318 206 315 C 196 311 189 296 186 286 Z" fill="#FFB1CE"/>
+              <path d="M150 258v48" stroke="#FFF8FB" stroke-width="5" stroke-linecap="round"/>
+              <path d="M170 258v48" stroke="#FFF8FB" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="150" cy="308" r="4" fill="#FFF8FB"/><circle cx="170" cy="308" r="4" fill="#FFF8FB"/>
+              <text x="160" y="330" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800" fill="#FFFAFC" letter-spacing="1">RON</text>
+              <path d="M160 340c-3.5-3.5-9.5-1-9.5 4.2 0 5.2 9.5 9.5 9.5 9.5s9.5-4.3 9.5-9.5c0-5.2-6-7.7-9.5-4.2z" fill="#FFFAFC" opacity=".95"/>
+              <path d="M124 348q36 11 72 0" fill="none" stroke="#FF7FAE" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+              <circle cx="105" cy="322" r="12.5" fill="url(#gSkin)"/>
+              <circle cx="215" cy="322" r="12.5" fill="url(#gSkin)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="pop-layer" id="popLayer" aria-hidden="true"></div>
+      </div>
+
+      <div class="home-text">
+        <h1 class="home-name">RON</h1>
+        <p class="home-greeting" id="greeting">Good evening, Rona</p>
+        <p class="home-hint" id="homeHint">tap me for hearts</p>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-tasks" data-screen="tasks">
+      <div class="screen-head">
+        <h2>My Tasks</h2>
+        <p class="sub" id="tasksCount">0 of 0 done</p>
+      </div>
+      <div class="day-bar">
+        <div class="day-top">
+          <button class="day-all" id="taskAllBtn" type="button">All</button>
+          <div class="day-week">
+            <button class="day-nav" id="taskPrevWeek" type="button" aria-label="Previous week">&#8249;</button>
+            <button class="day-nav" id="taskNextWeek" type="button" aria-label="Next week">&#8250;</button>
+          </div>
+        </div>
+        <div class="day-chips" id="dayChips" aria-label="Days"></div>
+      </div>
+      <form class="add-row" id="taskForm">
+        <input id="taskInput" type="text" placeholder="What needs doing?" autocomplete="off" maxlength="90">
+        <button class="btn-add" type="submit" aria-label="Add task">+</button>
+      </form>
+      <ul class="list" id="taskList"></ul>
+      <p class="empty" id="tasksEmpty">Nothing here yet. Add your first task above.</p>
+    </section>
+
+    <section class="screen" id="screen-exams" data-screen="exams">
+      <div class="screen-head">
+        <h2>Exams</h2>
+        <p class="sub">Your exam schedule</p>
+      </div>
+      <div class="remind-card">
+        <div class="remind-top">
+          <span class="remind-title">Reminders</span>
+          <button class="link-btn" id="remindBtn" type="button">Turn on</button>
+        </div>
+        <p class="remind-note">These arrive while RON is open or running in the background on this phone. If the app is fully closed they will not fire, so the WhatsApp message stays the reliable channel.</p>
+      </div>
+      <form class="add-card" id="examForm">
+        <label class="field">
+          <span>Subject</span>
+          <select id="examSubject"></select>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Date</span>
+            <input id="examDate" type="date" required>
+          </label>
+          <label class="field">
+            <span>Time</span>
+            <input id="examTime" type="time" required>
+          </label>
+        </div>
+        <label class="field">
+          <span>Reminder</span>
+          <select id="examRemind">
+            <option value="0">No reminder</option>
+            <option value="1">1 day before</option>
+            <option value="2">2 days before</option>
+            <option value="3" selected>3 days before</option>
+            <option value="7">1 week before</option>
+          </select>
+        </label>
+        <button class="btn-wide" type="submit">Add exam</button>
+      </form>
+      <h3 class="section-title">Upcoming</h3>
+      <ul class="exam-list" id="examList"></ul>
+      <p class="empty" id="examsEmpty">No exams added yet.</p>
+    </section>
+
+    <section class="screen" id="screen-subjects" data-screen="subjects">
+      <div class="screen-head">
+        <h2>Subjects</h2>
+        <p class="sub">Slide to set your progress</p>
+      </div>
+      <div class="subject-list" id="subjectList"></div>
+      <form class="add-row subject-add" id="subjectForm">
+        <input id="subjectInput" type="text" placeholder="Add a subject" maxlength="60" autocomplete="off">
+        <button class="btn-add" type="submit" aria-label="Add subject">+</button>
+      </form>
+    </section>
+
+    <section class="screen" id="screen-expenses" data-screen="expenses">
+      <div class="screen-head">
+        <h2>Expenses</h2>
+        <p class="sub" id="expenseMonth">This month</p>
+      </div>
+      <div class="money-card" id="moneyCard"></div>
+      <form class="add-row" id="expenseForm">
+        <input id="expenseAmount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Amount" required>
+        <input id="expenseNote" type="text" placeholder="Note (optional)" maxlength="60" autocomplete="off">
+        <button class="btn-add" type="submit" aria-label="Add expense">+</button>
+      </form>
+      <div id="expenseList"></div>
+      <p class="empty" id="expensesEmpty">No expenses logged yet.</p>
+    </section>
+
+    <section class="screen" id="screen-ideas" data-screen="ideas">
+      <div class="screen-head">
+        <h2>Ideas &amp; notes</h2>
+        <p class="sub">Catch it before it runs away</p>
+      </div>
+      <form class="idea-form" id="ideaForm">
+        <textarea id="ideaInput" rows="2" placeholder="Write a quick idea..." maxlength="400"></textarea>
+        <button class="btn-wide" type="submit">Save note</button>
+      </form>
+      <ul class="idea-list" id="ideaList"></ul>
+      <p class="empty" id="ideasEmpty">No notes yet.</p>
+    </section>
+
+    <section class="screen" id="screen-internships" data-screen="internships">
+      <div class="screen-head">
+        <h2>Internships</h2>
+        <p class="sub" id="internCount">Nearest deadline first</p>
+      </div>
+      <button class="add-toggle" id="internToggle" type="button">+ Add one myself</button>
+      <form class="add-card is-hidden" id="internForm">
+        <label class="field">
+          <span>Opportunity</span>
+          <input id="internName" type="text" maxlength="70" placeholder="e.g. ML research internship" required>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Organisation</span>
+            <input id="internOrg" type="text" maxlength="50" placeholder="e.g. Zewail City">
+          </label>
+          <label class="field">
+            <span>Deadline</span>
+            <input id="internDeadline" type="date" required>
+          </label>
+        </div>
+        <label class="field">
+          <span>Note</span>
+          <input id="internNote" type="text" maxlength="90" placeholder="One line: why it fits">
+        </label>
+        <label class="field">
+          <span>Link</span>
+          <input id="internLink" type="url" inputmode="url" placeholder="https://...">
+        </label>
+        <button class="btn-wide" type="submit">Add opportunity</button>
+      </form>
+      <ul class="intern-list" id="internList"></ul>
+      <p class="empty" id="internsEmpty">No opportunities saved yet.</p>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button class="tab is-active" data-go="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7.5 3.1c0 4.8-7.5 9.4-7.5 9.4z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="tab" data-go="tasks" aria-label="Tasks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="4"/><path d="M8.2 12.2l2.6 2.6 4.9-5"/></svg>
+      <span>Tasks</span>
+    </button>
+    <button class="tab" data-go="exams" aria-label="Exams">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3.5v3.5M16 3.5v3.5M3.5 10.5h17"/></svg>
+      <span>Exams</span>
+    </button>
+    <button class="tab" data-go="subjects" aria-label="Subjects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 0 4 23z" transform="translate(0 -1)"/><path d="M8 8h7M8 12h7"/></svg>
+      <span>Subjects</span>
+    </button>
+    <button class="tab" data-go="expenses" aria-label="Expenses">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M3 10.5h18"/><circle cx="17" cy="15" r="1.4"/></svg>
+      <span>Money</span>
+    </button>
+    <button class="tab" data-go="ideas" aria-label="Ideas and notes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a6 6 0 0 1 3.6 10.8c-.7.5-1.1 1.2-1.1 2v.7H9.5v-.7c0-.8-.4-1.5-1.1-2A6 6 0 0 1 12 3.5z"/><path d="M9.8 20h4.4"/></svg>
+      <span>Ideas</span>
+    </button>
+    <button class="tab" data-go="internships" aria-label="Internships">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="3.5"/><path d="M9 7.5V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2v1.3M3 12.6h18"/></svg>
+      <span>Interns</span>
+    </button>
+  </nav>
+
+</div>
+<script src="data/internships.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
