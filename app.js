@@ -61,30 +61,6 @@
     if (migrated) save('subjects', state.subjects);
   }
 
-  /* Tasks that ship with the app live in data/seed-tasks.js. Each one is dropped
-     into her list once: the ids already applied are kept in ron.v1.seededTasks, so
-     nothing is duplicated, and a seeded task she deletes or edits never comes back.
-     They are ordinary tasks afterwards (tick, edit, delete, move to another day). */
-  var seedTasks = (typeof SEED_TASKS !== 'undefined' && Array.isArray(SEED_TASKS)) ? SEED_TASKS : [];
-  if (seedTasks.length) {
-    var seededIds = load('seededTasks', []);
-    if (!Array.isArray(seededIds)) seededIds = [];
-    var haveIds = {};
-    state.tasks.forEach(function (t) { haveIds[t.id] = true; });
-    var seededAny = false;
-    seedTasks.forEach(function (s) {
-      if (!s || !s.id || seededIds.indexOf(s.id) !== -1) return;
-      if (!haveIds[s.id]) {
-        state.tasks.push({ id: s.id, text: s.text, done: false, date: s.date, ts: Date.now() });
-        haveIds[s.id] = true;
-        seededAny = true;
-      }
-      seededIds.push(s.id);
-    });
-    if (seededAny) save('tasks', state.tasks);
-    save('seededTasks', seededIds);
-  }
-
   var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function pad(n) { return (n < 10 ? '0' : '') + n; }
