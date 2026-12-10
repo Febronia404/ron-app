@@ -21,7 +21,24 @@
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
  */
-const INTERNSHIPS = [
+const INTERNSHIPS = [  {
+    name: 'AI Engineer internship track',
+    org: 'Lamdax',
+    note: 'Remote, 6 months full-time, works around university exams',
+    deadline: '2026-12-12',
+    link: 'https://bosla-jobs.com/job/software-development-ai-qc-product-ux-ui-internships-d7c858aa-af11-4460-ae24-16236fd7f0aa',
+    mode: 'online',
+    place: 'egypt'
+  },
+  {
+    name: 'Student Summer Research Fellowship 2027',
+    org: 'ETH Zurich',
+    note: 'Zurich, July-August, paid, CS and AI labs; needs two years of study done',
+    deadline: '2026-12-16',
+    link: 'https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html',
+    mode: 'offline',
+    place: 'abroad'
+  },
   {
     name: 'AIM Safety Fellowship 2027',
     org: 'AIM Intelligence',
@@ -32,6 +49,24 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'FY27 Intern, AI Platform & Rack Software Engineering',
+    org: 'Qualcomm',
+    note: 'Riyadh, 3 months, Python and Linux, AI infrastructure',
+    deadline: '2026-12-31',
+    link: 'https://careers.qualcomm.com/careers/job/446722155908',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'AI Engineer Intern',
+    org: 'KoreaShopABC',
+    note: 'Zahraa El Maadi, 3 months, unpaid, builds AI agents',
+    deadline: '2026-12-31',
+    link: 'https://bosla-jobs.com/job/ai-engineer-intern-on-site-1b10fd65-f252-42be-9269-73efe7773184',
+    mode: 'offline',
+    place: 'egypt'
+  },
+  {
     name: 'Partnerships & Regional Platform intern',
     org: 'UNDRR, UN office in Cairo',
     note: 'Cairo, 6 months from February, unpaid, open to all nationalities',
@@ -39,6 +74,24 @@ const INTERNSHIPS = [
     link: 'https://careers.un.org/jobSearchDescription/289478?language=en',
     mode: 'offline',
     place: 'egypt'
+  },
+  {
+    name: 'IT Digital Solutions Intern',
+    org: 'World Food Programme',
+    note: 'Cairo, 3 months, Power Apps automation, no experience needed',
+    deadline: '2027-01-01',
+    link: 'https://bosla-jobs.com/job/it-digital-solutions-intern-ab0680e1-51cf-4027-a506-8f18c55cbdfc',
+    mode: 'offline',
+    place: 'egypt'
+  },
+  {
+    name: 'Spring 2027 Software Engineering Fellowship',
+    org: 'MLH Fellowship',
+    note: 'Remote, 12 weeks from 25 Jan, 20 h/week; needs an MLH hackathon on your record',
+    deadline: '2027-01-04',
+    link: 'https://fellowship.mlh.com/apply',
+    mode: 'online',
+    place: 'abroad'
   },
   {
     name: 'Summer research internship 2027',
@@ -59,6 +112,24 @@ const INTERNSHIPS = [
     place: 'egypt'
   },
   {
+    name: 'Project AI Automation Intern',
+    org: 'Siemens Energy',
+    note: 'UAE, Python and Power BI, generative AI workflows',
+    deadline: '2027-01-14',
+    link: 'https://bosla-jobs.com/job/project-ai-automation-intern-1104c052-916f-4377-8f9b-548c3cdad05b',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'AI Intern',
+    org: 'APCO Worldwide',
+    note: 'Amman, full-time, Python and data analysis',
+    deadline: '2027-01-15',
+    link: 'https://bosla-jobs.com/job/intern-artificial-intelligence-701ad10d-736a-4f0b-b54e-3ca6f4051bce',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'CERN openlab Summer Student Programme 2027',
     org: 'CERN',
     note: 'Geneva, 2 months, paid, fully on-site, computing projects',
@@ -75,6 +146,15 @@ const INTERNSHIPS = [
     link: 'https://www.afterschoolafrica.com/124103/national-geographic-society/',
     mode: 'online',
     place: 'abroad'
+  },
+  {
+    name: 'AI Engineer Intern',
+    org: 'Exab',
+    note: 'Nasr City Cairo, full-time on-site, Python and Git',
+    deadline: '2027-01-28',
+    link: 'https://bosla-jobs.com/job/ai-engineer-intern-8d55c2d9-84ff-4b6d-8112-61952e116676',
+    mode: 'offline',
+    place: 'egypt'
   },
   {
     name: 'Commercial & account management intern',
