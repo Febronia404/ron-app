@@ -1,5 +1,5 @@
-const CACHE = 'ron-v9';
-const ASSETS = ['./', './index.html', './app.css', './app.js', './data/internships.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'ron-v12';
+const ASSETS = ['./', './index.html', './app.css', './app.js', './data/internships.js', './data/seed-tasks.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

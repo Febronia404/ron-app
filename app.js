@@ -53,6 +53,30 @@
     if (migrated) save('subjects', state.subjects);
   }
 
+  /* Tasks that ship with the app live in data/seed-tasks.js. Each one is dropped
+     into her list once: the ids already applied are kept in ron.v1.seededTasks, so
+     nothing is duplicated, and a seeded task she deletes or edits never comes back.
+     They are ordinary tasks afterwards (tick, edit, delete, move to another day). */
+  var seedTasks = (typeof SEED_TASKS !== 'undefined' && Array.isArray(SEED_TASKS)) ? SEED_TASKS : [];
+  if (seedTasks.length) {
+    var seededIds = load('seededTasks', []);
+    if (!Array.isArray(seededIds)) seededIds = [];
+    var haveIds = {};
+    state.tasks.forEach(function (t) { haveIds[t.id] = true; });
+    var seededAny = false;
+    seedTasks.forEach(function (s) {
+      if (!s || !s.id || seededIds.indexOf(s.id) !== -1) return;
+      if (!haveIds[s.id]) {
+        state.tasks.push({ id: s.id, text: s.text, done: false, date: s.date, ts: Date.now() });
+        haveIds[s.id] = true;
+        seededAny = true;
+      }
+      seededIds.push(s.id);
+    });
+    if (seededAny) save('tasks', state.tasks);
+    save('seededTasks', seededIds);
+  }
+
   var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -490,9 +514,39 @@
   var expensesEmpty = document.getElementById('expensesEmpty');
   var expenseMonth = document.getElementById('expenseMonth');
   var moneyCard = document.getElementById('moneyCard');
-  /* "Money I have" is one number she sets and can change any time (key ron.v1.money).
-     Left = that number minus every expense in the list. No monthly reset. */
-  var money = load('money', null);
+  /* Money is two balances she sets herself: cash and visa (key ron.v1.money).
+     Older builds kept a single number under that key; it is read as the cash
+     balance, and the key only becomes an object the next time she changes one.
+     Every expense carries pay: 'cash' | 'visa' and comes out of that balance only.
+     Expenses saved before this change have no pay; they count as cash. */
+  var moneyRaw = load('money', null);
+  var bal = { cash: null, visa: null };
+  if (typeof moneyRaw === 'number') {
+    bal.cash = moneyRaw;
+  } else if (moneyRaw && typeof moneyRaw === 'object') {
+    if (typeof moneyRaw.cash === 'number') bal.cash = moneyRaw.cash;
+    if (typeof moneyRaw.visa === 'number') bal.visa = moneyRaw.visa;
+  }
+  function saveMoney() { save('money', { cash: bal.cash, visa: bal.visa }); }
+  function payOf(x) { return x.pay === 'visa' ? 'visa' : 'cash'; }
+  function spentOn(kind) {
+    return state.expenses.reduce(function (a, b) { return payOf(b) === kind ? a + b.amount : a; }, 0);
+  }
+
+  var payToggle = document.getElementById('payToggle');
+  var payChoice = 'cash';
+  if (payToggle) {
+    payToggle.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pay-opt');
+      if (!btn) return;
+      payChoice = btn.getAttribute('data-pay') === 'visa' ? 'visa' : 'cash';
+      Array.prototype.forEach.call(payToggle.querySelectorAll('.pay-opt'), function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  }
 
   function monthKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
   function fmtNum(n) { return (Math.round(n * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
@@ -507,12 +561,46 @@
     return d;
   }
 
+  /* One balance box: tap it to change that balance, the way the single number used to work. */
+  function balTile(kind) {
+    var name = kind === 'visa' ? 'Visa' : 'Cash';
+    var set = typeof bal[kind] === 'number';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fig bal' + (set ? '' : ' is-unset');
+    b.title = 'Tap to change';
+    b.setAttribute('aria-label', name + ' balance');
+    var l = document.createElement('span');
+    l.className = 'fig-label'; l.textContent = name;
+    var v = document.createElement('span');
+    v.className = 'fig-value';
+    v.textContent = set ? fmtNum(bal[kind]) : 'Set';
+    var f = document.createElement('span');
+    f.className = 'bal-left';
+    f.textContent = set ? 'left ' + fmtNum(bal[kind] - spentOn(kind)) : 'tap to set';
+    b.appendChild(l); b.appendChild(v); b.appendChild(f);
+    b.addEventListener('click', function () {
+      inlineEdit(b.parentNode, [{ key: 'amount', type: 'number', value: set ? String(bal[kind]) : '', aria: name + ' balance' }], function (box) {
+        if (box) {
+          var nv = parseFloat(box.amount.value);
+          if (isFinite(nv) && nv >= 0) { bal[kind] = nv; saveMoney(); }
+        }
+        renderExpenses();
+      });
+    });
+    return b;
+  }
+
   function renderExpenses() {
     var n = new Date(), mk = monthKey(n);
     expenseMonth.textContent = MON[n.getMonth()] + ' ' + n.getFullYear();
     var monthRows = state.expenses.filter(function (x) { return monthKey(new Date(x.ts)) === mk; });
     var spentMonth = monthRows.reduce(function (a, b) { return a + b.amount; }, 0);
-    var spentAll = state.expenses.reduce(function (a, b) { return a + b.amount; }, 0);
+    var spentCash = spentOn('cash'), spentVisa = spentOn('visa');
+    var spentAll = spentCash + spentVisa;
+    var hasCash = typeof bal.cash === 'number', hasVisa = typeof bal.visa === 'number';
+    var total = (hasCash ? bal.cash : 0) + (hasVisa ? bal.visa : 0);
+    var left = total - (hasCash ? spentCash : 0) - (hasVisa ? spentVisa : 0);
 
     moneyCard.textContent = '';
     moneyCard.classList.remove('editing');
@@ -520,57 +608,62 @@
     head.className = 'money-top';
     var label = document.createElement('span');
     label.className = 'money-label';
-    label.textContent = 'Money I have \u00B7 EGP';
+    label.textContent = 'Balances \u00B7 EGP';
     head.appendChild(label);
     moneyCard.appendChild(head);
 
-    if (typeof money !== 'number') {
+    if (!hasCash && !hasVisa) {
       var form = document.createElement('form');
-      form.className = 'budget-form';
-      var inp = document.createElement('input');
-      inp.type = 'number'; inp.inputMode = 'decimal'; inp.min = '0'; inp.step = '0.01';
-      inp.placeholder = 'How much do you have?';
-      inp.setAttribute('aria-label', 'Money I have');
+      form.className = 'budget-form is-two';
+      var inpC = document.createElement('input');
+      inpC.type = 'number'; inpC.inputMode = 'decimal'; inpC.min = '0'; inpC.step = '0.01';
+      inpC.placeholder = 'Cash';
+      inpC.setAttribute('aria-label', 'Cash balance');
+      var inpV = document.createElement('input');
+      inpV.type = 'number'; inpV.inputMode = 'decimal'; inpV.min = '0'; inpV.step = '0.01';
+      inpV.placeholder = 'Visa';
+      inpV.setAttribute('aria-label', 'Visa balance');
       var btn = document.createElement('button');
       btn.type = 'submit'; btn.className = 'mini primary'; btn.textContent = 'Set';
-      form.appendChild(inp); form.appendChild(btn);
+      form.appendChild(inpC); form.appendChild(inpV); form.appendChild(btn);
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var v = parseFloat(inp.value);
-        if (!isFinite(v) || v < 0) { inp.focus(); return; }
-        money = v; save('money', money); renderExpenses();
+        var c = parseFloat(inpC.value), v = parseFloat(inpV.value), any = false;
+        if (isFinite(c) && c >= 0) { bal.cash = c; any = true; }
+        if (isFinite(v) && v >= 0) { bal.visa = v; any = true; }
+        if (!any) { inpC.focus(); return; }
+        saveMoney(); renderExpenses();
       });
       moneyCard.appendChild(form);
       var hint = document.createElement('p');
       hint.className = 'money-hint';
-      hint.textContent = 'Set how much you have. Every expense below comes out of it, and you can change it any time.';
+      hint.textContent = 'Set what you have in cash and on visa. Every expense comes out of the one you pick, and you can change either balance any time.';
       moneyCard.appendChild(hint);
     } else {
-      var change = document.createElement('button');
-      change.type = 'button'; change.className = 'link-btn'; change.textContent = 'Change';
-      change.addEventListener('click', function () {
-        inlineEdit(moneyCard, [{ key: 'amount', type: 'number', value: String(money), aria: 'Money I have' }], function (box) {
-          if (box) {
-            var v = parseFloat(box.amount.value);
-            if (isFinite(v) && v >= 0) { money = v; save('money', money); }
-          }
-          renderExpenses();
-        });
-      });
-      head.appendChild(change);
+      var tiles = document.createElement('div');
+      tiles.className = 'figures is-two';
+      tiles.appendChild(balTile('cash'));
+      tiles.appendChild(balTile('visa'));
+      moneyCard.appendChild(tiles);
 
-      var left = money - spentAll;
       var figs = document.createElement('div');
-      figs.className = 'figures';
-      figs.appendChild(fig('Money', fmtNum(money), ''));
+      figs.className = 'figures is-two is-totals';
       figs.appendChild(fig('Spent', fmtNum(spentAll), ''));
-      figs.appendChild(fig('Left', fmtNum(left), 'left' + (left < 0 ? ' is-over' : (money > 0 && left <= money * 0.2 ? ' is-low' : ''))));
+      figs.appendChild(fig('Left', fmtNum(left), 'left' + (left < 0 ? ' is-over' : (total > 0 && left <= total * 0.2 ? ' is-low' : ''))));
       moneyCard.appendChild(figs);
+
       var sub = document.createElement('p');
       sub.className = 'money-sub';
       sub.textContent = 'This month: ' + fmtNum(spentMonth) + ' EGP spent \u00B7 ' + monthRows.length +
         (monthRows.length === 1 ? ' expense' : ' expenses');
       moneyCard.appendChild(sub);
+
+      var nh = document.createElement('p');
+      nh.className = 'money-hint';
+      nh.textContent = (!hasCash || !hasVisa)
+        ? 'Tap the ' + (hasCash ? 'visa' : 'cash') + ' box to set that balance too.'
+        : 'Tap cash or visa to change that balance.';
+      moneyCard.appendChild(nh);
     }
 
     /* grouped list, newest month first, older months kept */
@@ -606,16 +699,23 @@
         var when = document.createElement('span');
         when.className = 'expense-date';
         when.textContent = d.getDate() + ' ' + MON[d.getMonth()];
-        body.appendChild(note); body.appendChild(when);
+        var paid = payOf(x);
+        var pill = document.createElement('span');
+        pill.className = 'pay' + (paid === 'visa' ? ' is-visa' : '');
+        pill.textContent = paid === 'visa' ? 'Visa' : 'Cash';
+        body.appendChild(note); body.appendChild(pill); body.appendChild(when);
         body.addEventListener('click', function () {
           inlineEdit(li, [
             { key: 'amount', type: 'number', value: String(x.amount), aria: 'Amount' },
-            { key: 'note', value: x.note, placeholder: 'Note', aria: 'Note' }
+            { key: 'note', value: x.note, placeholder: 'Note', aria: 'Note' },
+            { key: 'pay', type: 'select', value: paid, aria: 'Paid with',
+              options: [{ value: 'cash', label: 'Cash' }, { value: 'visa', label: 'Visa' }] }
           ], function (box) {
             if (box) {
               var a = parseFloat(box.amount.value);
               if (isFinite(a) && a > 0) x.amount = a;
               x.note = box.note.value.trim();
+              x.pay = box.pay.value === 'visa' ? 'visa' : 'cash';
               save('expenses', state.expenses);
             }
             renderExpenses();
@@ -642,7 +742,7 @@
     e.preventDefault();
     var amt = parseFloat(expenseAmount.value);
     if (!isFinite(amt) || amt <= 0) return;
-    state.expenses.unshift({ id: uid(), amount: amt, note: expenseNote.value.trim(), ts: Date.now() });
+    state.expenses.unshift({ id: uid(), amount: amt, note: expenseNote.value.trim(), pay: payChoice, ts: Date.now() });
     save('expenses', state.expenses);
     expenseAmount.value = ''; expenseNote.value = '';
     renderExpenses();
@@ -756,7 +856,8 @@
 
   /* ---------- internships ---------- */
   /* The published opportunities come from data/internships.js:
-       const INTERNSHIPS = [{ name, org, note, deadline: 'YYYY-MM-DD', link }]
+       const INTERNSHIPS = [{ name, org, note, deadline: 'YYYY-MM-DD', link,
+                              mode: 'online'|'offline', place: 'egypt'|'abroad' }]
      Edit that file to change what she sees. On her device she can add her own
      (localStorage "ron.v1.internships", same shape plus an id) and hide any that
      came from the file (localStorage "ron.v1.internHidden", keys "name|deadline").
@@ -772,6 +873,8 @@
   var internNote = document.getElementById('internNote');
   var internDeadline = document.getElementById('internDeadline');
   var internLink = document.getElementById('internLink');
+  var internMode = document.getElementById('internMode');
+  var internPlace = document.getElementById('internPlace');
   var internList = document.getElementById('internList');
   var internsEmpty = document.getElementById('internsEmpty');
   var internCount = document.getElementById('internCount');
@@ -781,13 +884,36 @@
     var out = [];
     fileInternships.forEach(function (x) {
       if (hiddenInternships.indexOf(fileKey(x)) === -1) {
-        out.push({ id: 'file:' + fileKey(x), fromFile: true, name: x.name, org: x.org, note: x.note, deadline: x.deadline, link: x.link });
+        out.push({ id: 'file:' + fileKey(x), fromFile: true, name: x.name, org: x.org, note: x.note, deadline: x.deadline, link: x.link, mode: x.mode, place: x.place });
       }
     });
     myInternships.forEach(function (x) {
-      out.push({ id: x.id, fromFile: false, name: x.name, org: x.org, note: x.note, deadline: x.deadline, link: x.link });
+      out.push({ id: x.id, fromFile: false, name: x.name, org: x.org, note: x.note, deadline: x.deadline, link: x.link, mode: x.mode, place: x.place });
     });
     return out;
+  }
+
+  /* Filter chips: All, then the two tags every entry carries - online/offline
+     and Egypt/abroad. One at a time; All shows everything. */
+  var internFilter = 'all';
+  function matchesFilter(x) {
+    if (internFilter === 'all') return true;
+    if (internFilter === 'online' || internFilter === 'offline') return x.mode === internFilter;
+    return x.place === internFilter;
+  }
+  var internFilters = document.getElementById('internFilters');
+  if (internFilters) {
+    internFilters.addEventListener('click', function (e) {
+      var btn = e.target.closest('.ifilter');
+      if (!btn) return;
+      internFilter = btn.getAttribute('data-filter') || 'all';
+      Array.prototype.forEach.call(internFilters.querySelectorAll('.ifilter'), function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderInternships();
+    });
   }
 
   function internRow(x) {
@@ -833,6 +959,18 @@
 
     var foot = document.createElement('div');
     foot.className = 'intern-foot';
+    if (x.mode) {
+      var mt = document.createElement('span');
+      mt.className = 'tag' + (x.mode === 'offline' ? ' is-offline' : '');
+      mt.textContent = x.mode === 'offline' ? 'Offline' : 'Online';
+      foot.appendChild(mt);
+    }
+    if (x.place) {
+      var pt = document.createElement('span');
+      pt.className = 'tag is-place';
+      pt.textContent = x.place === 'egypt' ? 'Egypt' : 'Abroad';
+      foot.appendChild(pt);
+    }
     var chip = document.createElement('span');
     if (d === null) { chip.className = 'chip closed'; chip.textContent = 'NO DEADLINE'; }
     else if (d < 0) { chip.className = 'chip closed'; chip.textContent = 'CLOSED'; }
@@ -863,6 +1001,10 @@
           { key: 'org', value: x.org || '', placeholder: 'Organisation', aria: 'Organisation' },
           { key: 'note', value: x.note || '', placeholder: 'Note', aria: 'Note' },
           { key: 'deadline', type: 'date', value: x.deadline || '', aria: 'Deadline' },
+          { key: 'mode', type: 'select', value: x.mode || 'online', aria: 'Online or offline',
+            options: [{ value: 'online', label: 'Online' }, { value: 'offline', label: 'Offline' }] },
+          { key: 'place', type: 'select', value: x.place || 'egypt', aria: 'Egypt or abroad',
+            options: [{ value: 'egypt', label: 'Egypt' }, { value: 'abroad', label: 'Abroad' }] },
           { key: 'link', value: x.link || '', placeholder: 'https://...', aria: 'Link' }
         ], function (box) {
           if (box) {
@@ -871,7 +1013,16 @@
             x.org = box.org.value.trim();
             x.note = box.note.value.trim();
             x.deadline = box.deadline.value || x.deadline;
+            x.mode = box.mode.value === 'offline' ? 'offline' : 'online';
+            x.place = box.place.value === 'abroad' ? 'abroad' : 'egypt';
             x.link = box.link.value.trim();
+            /* the row is a copy of the stored entry, so write the edits back to it */
+            var src = myInternships.filter(function (y) { return y.id === x.id; })[0];
+            if (src) {
+              src.name = x.name; src.org = x.org; src.note = x.note;
+              src.deadline = x.deadline; src.link = x.link;
+              src.mode = x.mode; src.place = x.place;
+            }
             save('internships', myInternships);
           }
           renderInternships();
@@ -882,7 +1033,7 @@
   }
 
   function renderInternships() {
-    var rows = allInternships().map(function (x) {
+    var rows = allInternships().filter(matchesFilter).map(function (x) {
       return { x: x, d: x.deadline ? daysUntil(x.deadline) : null };
     });
     var up = rows.filter(function (r) { return r.d !== null && r.d >= 0; }).sort(function (a, b) { return a.d - b.d; });
@@ -891,7 +1042,11 @@
     var ordered = up.concat(past, none);
     internList.textContent = '';
     ordered.forEach(function (r) { internList.appendChild(internRow(r.x)); });
-    internCount.textContent = up.length ? up.length + ' open \u00B7 nearest deadline first' : 'Nearest deadline first';
+    var head = internFilter === 'all' ? '' : internFilter.charAt(0).toUpperCase() + internFilter.slice(1) + ' \u00B7 ';
+    internCount.textContent = head + (up.length ? up.length + ' open \u00B7 nearest deadline first' : 'nearest deadline first');
+    internsEmpty.textContent = internFilter === 'all'
+      ? 'No opportunities saved yet.'
+      : 'Nothing tagged ' + internFilter + ' yet.';
     internsEmpty.hidden = ordered.length > 0;
   }
   internToggle.addEventListener('click', function () {
@@ -905,7 +1060,9 @@
     if (!name || !internDeadline.value) return;
     myInternships.push({
       id: uid(), name: name, org: internOrg.value.trim(), note: internNote.value.trim(),
-      deadline: internDeadline.value, link: internLink.value.trim()
+      deadline: internDeadline.value, link: internLink.value.trim(),
+      mode: internMode.value === 'offline' ? 'offline' : 'online',
+      place: internPlace.value === 'abroad' ? 'abroad' : 'egypt'
     });
     save('internships', myInternships);
     internForm.reset();
