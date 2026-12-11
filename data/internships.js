@@ -16,12 +16,13 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 10 December 2026: the deadline is the one the
+ * Everything below was checked on 11 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
  */
-const INTERNSHIPS = [  {
+const INTERNSHIPS = [
+  {
     name: 'AI Engineer internship track',
     org: 'Lamdax',
     note: 'Remote, 6 months full-time, works around university exams',
@@ -67,6 +68,15 @@ const INTERNSHIPS = [  {
     place: 'egypt'
   },
   {
+    name: 'Business Intelligence Intern',
+    org: 'BBI',
+    note: 'Egypt, Power BI and SQL, no experience needed',
+    deadline: '2026-12-31',
+    link: 'https://bosla-jobs.com/job/business-intelligence-intern-b08cacc4-565f-4a5f-ac98-c57226db32f0',
+    mode: 'offline',
+    place: 'egypt'
+  },
+  {
     name: 'Partnerships & Regional Platform intern',
     org: 'UNDRR, UN office in Cairo',
     note: 'Cairo, 6 months from February, unpaid, open to all nationalities',
@@ -81,6 +91,15 @@ const INTERNSHIPS = [  {
     note: 'Cairo, 3 months, Power Apps automation, no experience needed',
     deadline: '2027-01-01',
     link: 'https://bosla-jobs.com/job/it-digital-solutions-intern-ab0680e1-51cf-4027-a506-8f18c55cbdfc',
+    mode: 'offline',
+    place: 'egypt'
+  },
+  {
+    name: 'AI & Data Trainee',
+    org: 'Smart Technology Solutions',
+    note: 'Egypt, entry level, Python with TensorFlow or PyTorch',
+    deadline: '2027-01-03',
+    link: 'https://bosla-jobs.com/job/ai-data-trainee-6c6873fc-989e-45f5-a22c-1c2a1dc3e013',
     mode: 'offline',
     place: 'egypt'
   },
@@ -154,6 +173,42 @@ const INTERNSHIPS = [  {
     deadline: '2027-01-28',
     link: 'https://bosla-jobs.com/job/ai-engineer-intern-8d55c2d9-84ff-4b6d-8112-61952e116676',
     mode: 'offline',
+    place: 'egypt'
+  },
+  {
+    name: 'AI workflow automation internship',
+    org: 'Boost My Business AI Innovation',
+    note: 'Dubai, paid, 6-12 weeks hybrid, small firm',
+    deadline: '2027-01-31',
+    link: 'https://bosla-jobs.com/job/%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%AC%D8%A7%D9%85%D8%B9%D9%8A-%D9%85%D8%AF%D9%81%D9%88%D8%B9-%D9%81%D9%8A-%D8%AF%D8%A8%D9%8A-%D8%B5%D9%85%D9%85-%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A3%D8%AA%D9%85%D8%AA-%D8%A7%D9%84%D9%85%D9%87%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-9091f62e-8fe3-43b2-9cdc-e37df1233fbc',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Internship Program, IT and Electrical Engineering',
+    org: 'Hitachi Rail GTS Egypt',
+    note: 'Cairo, tracks include IT and electrical engineering',
+    deadline: '2027-02-11',
+    link: 'https://www.drjobpro.com/egypt/jobs/internship-program-cairo-hitachi-MWFYWBW027PHH4I',
+    mode: 'offline',
+    place: 'egypt'
+  },
+  {
+    name: 'Summer Internship Program 2027',
+    org: 'SAP Egypt',
+    note: 'Cairo, 2 months full-time, hybrid, CS and engineering students',
+    deadline: '2027-02-15',
+    link: 'https://www.drjobpro.com/egypt/jobs/sap-summer-internship-program-2-months-duration-cairo-sap-MWLBSMKP273W2GL',
+    mode: 'offline',
+    place: 'egypt'
+  },
+  {
+    name: 'Frontend Developer Intern',
+    org: 'HoloHire',
+    note: 'Remote, students welcome',
+    deadline: '2027-02-16',
+    link: 'https://www.drjobpro.com/egypt/jobs/frontend-developer-intern-remote-cairo-holohire-MWMR887G27JHQ17',
+    mode: 'online',
     place: 'egypt'
   },
   {
