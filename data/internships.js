@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 11 December 2026: the deadline is the one the
+ * Everything below was checked on 12 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -75,6 +75,15 @@ const INTERNSHIPS = [
     link: 'https://bosla-jobs.com/job/business-intelligence-intern-b08cacc4-565f-4a5f-ac98-c57226db32f0',
     mode: 'offline',
     place: 'egypt'
+  },
+  {
+    name: 'Research internship 2027',
+    org: 'RC Trust',
+    note: 'Germany, up to 90 days, bachelor students welcome, AI research',
+    deadline: '2026-12-31',
+    link: 'https://rc-trust.ai/career/internship-program',
+    mode: 'offline',
+    place: 'abroad'
   },
   {
     name: 'Partnerships & Regional Platform intern',
@@ -185,33 +194,6 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
-    name: 'Internship Program, IT and Electrical Engineering',
-    org: 'Hitachi Rail GTS Egypt',
-    note: 'Cairo, tracks include IT and electrical engineering',
-    deadline: '2027-02-11',
-    link: 'https://www.drjobpro.com/egypt/jobs/internship-program-cairo-hitachi-MWFYWBW027PHH4I',
-    mode: 'offline',
-    place: 'egypt'
-  },
-  {
-    name: 'Summer Internship Program 2027',
-    org: 'SAP Egypt',
-    note: 'Cairo, 2 months full-time, hybrid, CS and engineering students',
-    deadline: '2027-02-15',
-    link: 'https://www.drjobpro.com/egypt/jobs/sap-summer-internship-program-2-months-duration-cairo-sap-MWLBSMKP273W2GL',
-    mode: 'offline',
-    place: 'egypt'
-  },
-  {
-    name: 'Frontend Developer Intern',
-    org: 'HoloHire',
-    note: 'Remote, students welcome',
-    deadline: '2027-02-16',
-    link: 'https://www.drjobpro.com/egypt/jobs/frontend-developer-intern-remote-cairo-holohire-MWMR887G27JHQ17',
-    mode: 'online',
-    place: 'egypt'
-  },
-  {
     name: 'Commercial & account management intern',
     org: 'IN-VR',
     note: 'Remote, Cairo-based team, remote-first company',
@@ -221,11 +203,29 @@ const INTERNSHIPS = [
     place: 'egypt'
   },
   {
+    name: 'Internship Program, IT and Electrical Engineering',
+    org: 'Hitachi Rail GTS Egypt',
+    note: 'Cairo, tracks include IT and electrical engineering',
+    deadline: '2027-03-05',
+    link: 'https://bosla-jobs.com/job/internship-program-2369f3d8-c855-40a1-a60b-c09e5dc55d10',
+    mode: 'offline',
+    place: 'egypt'
+  },
+  {
     name: 'AI Engineering Intern',
     org: 'Bask Health',
     note: 'Egypt, full-time remote internship',
     deadline: '2027-04-02',
     link: 'https://bosla-jobs.com/job/ai-engineering-intern-db8f209d-7bd2-46b4-a773-82beecfb7e4c',
+    mode: 'online',
+    place: 'egypt'
+  },
+  {
+    name: 'Software Engineering Intern',
+    org: 'Bask Health',
+    note: 'Remote, JavaScript and TypeScript, students welcome',
+    deadline: '2027-04-02',
+    link: 'https://bosla-jobs.com/job/software-engineering-intern-002f8faf-26f0-4e88-9d3a-40abab07fc93',
     mode: 'online',
     place: 'egypt'
   }
