@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 12 December 2026: the deadline is the one the
+ * Everything below was checked on 15 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -146,6 +146,15 @@ const INTERNSHIPS = [
     deadline: '2027-01-14',
     link: 'https://bosla-jobs.com/job/project-ai-automation-intern-1104c052-916f-4377-8f9b-548c3cdad05b',
     mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Season of KDE 2027',
+    org: 'KDE',
+    note: 'Remote open-source mentorship, open worldwide, applications just opened',
+    deadline: '2027-01-14',
+    link: 'https://mentorship.kde.org/sok/',
+    mode: 'online',
     place: 'abroad'
   },
   {
