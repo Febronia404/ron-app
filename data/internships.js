@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 15 December 2026: the deadline is the one the
+ * Everything below was checked on 16 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -118,6 +118,15 @@ const INTERNSHIPS = [
     note: 'Remote, 12 weeks from 25 Jan, 20 h/week; needs an MLH hackathon on your record',
     deadline: '2027-01-04',
     link: 'https://fellowship.mlh.com/apply',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Spring 2027 fellowship',
+    org: 'SPAR (Kairos)',
+    note: 'Fully remote, AI safety and policy projects, any level',
+    deadline: '2027-01-13',
+    link: 'https://spar.kairos-project.org/projects/sp27/',
     mode: 'online',
     place: 'abroad'
   },
