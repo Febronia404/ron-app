@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 16 December 2026: the deadline is the one the
+ * Everything below was checked on 17 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -45,7 +45,7 @@ const INTERNSHIPS = [
     org: 'AIM Intelligence',
     note: 'Paid, 3 months: Seoul office or fully remote',
     deadline: '2026-12-18',
-    link: 'https://opportunitylab.net/aim-safety-fellowship-2027/',
+    link: 'https://aim-fellowship-website.vercel.app/',
     mode: 'online',
     place: 'abroad'
   },
@@ -119,6 +119,15 @@ const INTERNSHIPS = [
     deadline: '2027-01-04',
     link: 'https://fellowship.mlh.com/apply',
     mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Summer 2027 fellowship',
+    org: 'MATS',
+    note: 'Berkeley or London, 12 weeks fully funded, AI safety research',
+    deadline: '2027-01-10',
+    link: 'https://www.matsprogram.org/program/summer-2027',
+    mode: 'offline',
     place: 'abroad'
   },
   {
