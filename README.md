@@ -1,6 +1,6 @@
-<img src="docs/ron-banner.svg" width="100%" alt="A pink checklist ticks itself off item by item while a strip of day cards slides past" />
+<img src="docs/ron-girl.svg" width="100%" alt="The RON mascot, a curly-haired girl in a pink hoodie and cat-ear headphones, ticks items off a checklist while a strip of day cards slides past" />
 
-*The list ticks itself off and the day strip keeps moving.*
+*She ticks the list off herself, and the day strip keeps moving.*
 
 <p align="center">
   <img src="icon-192.png" alt="RON" width="110">
