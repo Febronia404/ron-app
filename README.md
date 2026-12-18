@@ -1,3 +1,7 @@
+<img src="docs/ron-banner.svg" width="100%" alt="A pink checklist ticks itself off item by item while a strip of day cards slides past" />
+
+*The list ticks itself off and the day strip keeps moving.*
+
 <p align="center">
   <img src="icon-192.png" alt="RON" width="110">
 </p>
