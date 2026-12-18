@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 17 December 2026: the deadline is the one the
+ * Everything below was checked on 18 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -219,15 +219,6 @@ const INTERNSHIPS = [
     link: 'https://bosla-jobs.com/job/%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%AC%D8%A7%D9%85%D8%B9%D9%8A-%D9%85%D8%AF%D9%81%D9%88%D8%B9-%D9%81%D9%8A-%D8%AF%D8%A8%D9%8A-%D8%B5%D9%85%D9%85-%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A3%D8%AA%D9%85%D8%AA-%D8%A7%D9%84%D9%85%D9%87%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-9091f62e-8fe3-43b2-9cdc-e37df1233fbc',
     mode: 'offline',
     place: 'abroad'
-  },
-  {
-    name: 'Commercial & account management intern',
-    org: 'IN-VR',
-    note: 'Remote, Cairo-based team, remote-first company',
-    deadline: '2027-03-01',
-    link: 'https://www.drjobpro.com/egypt/jobs/commercial-and-account-management-intern-remote-cairo-in-vr-MX5PVX1P278Q52A',
-    mode: 'online',
-    place: 'egypt'
   },
   {
     name: 'Internship Program, IT and Electrical Engineering',
