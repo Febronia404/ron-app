@@ -10,6 +10,8 @@
 
 <p align="center"><em>A small phone app that keeps my whole day in one place, and works with no internet.</em></p>
 
+<p align="center">Open it: <a href="https://febronia404.github.io/ron-app/"><b>febronia404.github.io/ron-app</b></a></p>
+
 ## Why I built it
 
 My tasks were in one place, exams in another, expenses in a third app, and ideas in notes on my phone. Every time I wanted to know what was actually ahead of me that day, I had to open four things.
