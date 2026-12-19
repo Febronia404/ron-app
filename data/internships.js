@@ -239,6 +239,15 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Summer research programme 2027',
+    org: 'Technion',
+    note: 'Haifa, research placement, needs two years done and GPA 80%',
+    deadline: '2027-02-22',
+    link: 'https://int.technion.ac.il/programs/summer-research-program-in-science-and-engineering/application-requirements-and-deadlines/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'Internship Program, IT and Electrical Engineering',
     org: 'Hitachi Rail GTS Egypt',
     note: 'Cairo, tracks include IT and electrical engineering',
