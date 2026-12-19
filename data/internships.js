@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 18 December 2026: the deadline is the one the
+ * Everything below was checked on 19 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -221,6 +221,24 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Summer research programme 2027',
+    org: 'ESO',
+    note: 'Garching, 6 weeks, any STEM field, all nationalities, 2 years done',
+    deadline: '2027-01-31',
+    link: 'https://www.eso.org/sci/meetings/2027/SummerResearch2027/faq.html',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Summer Undergraduate Research Fellowship 2027',
+    org: 'Rockefeller University',
+    note: 'New York, 10 weeks, paid, international students eligible',
+    deadline: '2027-02-01',
+    link: 'https://www.rockefeller.edu/education-and-training/surf/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'Internship Program, IT and Electrical Engineering',
     org: 'Hitachi Rail GTS Egypt',
     note: 'Cairo, tracks include IT and electrical engineering',
@@ -246,5 +264,14 @@ const INTERNSHIPS = [
     link: 'https://bosla-jobs.com/job/software-engineering-intern-002f8faf-26f0-4e88-9d3a-40abab07fc93',
     mode: 'online',
     place: 'egypt'
+  },
+  {
+    name: 'Inbound summer research programme 2027',
+    org: 'KFUPM',
+    note: 'Dhahran, 6 weeks July-August, free housing, needs GPA 3.5 and a mentor',
+    deadline: '2027-04-25',
+    link: 'https://ri.kfupm.edu.sa/dr/opportunities/students/undergraduate-students/kfupm-inbound-summer-research-program',
+    mode: 'offline',
+    place: 'abroad'
   }
 ];
