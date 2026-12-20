@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 19 December 2026: the deadline is the one the
+ * Everything below was checked on 20 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -113,12 +113,30 @@ const INTERNSHIPS = [
     place: 'egypt'
   },
   {
+    name: 'Residential fellowship 2027',
+    org: 'Safe AI Germany',
+    note: 'Berlin or Tubingen, 3,000 EUR a month, no fees; they cannot sponsor a visa',
+    deadline: '2027-01-03',
+    link: 'https://safeaigermany.org/programmes/residential-fellowship/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'Spring 2027 Software Engineering Fellowship',
     org: 'MLH Fellowship',
     note: 'Remote, 12 weeks from 25 Jan, 20 h/week; needs an MLH hackathon on your record',
     deadline: '2027-01-04',
     link: 'https://fellowship.mlh.com/apply',
     mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Summer program 2027',
+    org: 'RIKEN CBS',
+    note: 'Neuroscience not AI; 8 June-5 Aug in Japan, housing and airfare covered if approved',
+    deadline: '2027-01-08',
+    link: 'https://cbs.riken.jp/en/summer/apply.html',
+    mode: 'offline',
     place: 'abroad'
   },
   {
@@ -185,6 +203,24 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Summer Research Internship 2027',
+    org: 'NUS Computing',
+    note: 'Singapore, 10 weeks from May, SGD 5,000 scholarship, find your own housing',
+    deadline: '2027-01-15',
+    link: 'https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Kupcinet-Getz summer program 2027',
+    org: 'Weizmann Institute',
+    note: 'Rehovot, 8 weeks, 1,100 USD stipend, no fees; needs GPA 3.6 out of 4',
+    deadline: '2027-01-20',
+    link: 'https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'CERN openlab Summer Student Programme 2027',
     org: 'CERN',
     note: 'Geneva, 2 months, paid, fully on-site, computing projects',
@@ -227,6 +263,15 @@ const INTERNSHIPS = [
     deadline: '2027-01-31',
     link: 'https://www.eso.org/sci/meetings/2027/SummerResearch2027/faq.html',
     mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Digital Minds Fellowship 2027',
+    org: 'Cambridge Digital Minds',
+    note: '12 weeks, remote or in Cambridge, 1,000 GBP a week, no fees, 18 and over',
+    deadline: '2027-01-31',
+    link: 'https://digitalminds.cam/fellowship/',
+    mode: 'online',
     place: 'abroad'
   },
   {
