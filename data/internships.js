@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 20 December 2026: the deadline is the one the
+ * Everything below was checked on 21 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -47,6 +47,15 @@ const INTERNSHIPS = [
     deadline: '2026-12-18',
     link: 'https://aim-fellowship-website.vercel.app/',
     mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'UTRIP summer internship 2027',
+    org: 'University of Tokyo',
+    note: 'Tokyo, six weeks full-time, priority to third-year students, needs a reference letter',
+    deadline: '2026-12-25',
+    link: 'https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/index.html',
+    mode: 'offline',
     place: 'abroad'
   },
   {
@@ -149,6 +158,15 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Summer School 2027',
+    org: 'Vienna BioCenter',
+    note: 'Vienna, paid, free housing, travel and visa costs; needs two years done by 30 June',
+    deadline: '2027-01-11',
+    link: 'https://training.vbc.ac.at/how-to-apply/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'Spring 2027 fellowship',
     org: 'SPAR (Kairos)',
     note: 'Fully remote, AI safety and policy projects, any level',
@@ -212,6 +230,15 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'International Internship Program 2027',
+    org: 'Academia Sinica',
+    note: 'Taiwan, airfare reimbursed and housing arranged by the host lab',
+    deadline: '2027-01-15',
+    link: 'https://tigp.sinica.edu.tw/archives/7a31198da5269cc7',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'Kupcinet-Getz summer program 2027',
     org: 'Weizmann Institute',
     note: 'Rehovot, 8 weeks, 1,100 USD stipend, no fees; needs GPA 3.6 out of 4',
@@ -236,6 +263,15 @@ const INTERNSHIPS = [
     deadline: '2027-01-24',
     link: 'https://www.afterschoolafrica.com/124103/national-geographic-society/',
     mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Summer Student Program 2027',
+    org: 'HZDR',
+    note: 'Dresden, physics and radiation labs, helps with housing and part of travel; not AI-specific',
+    deadline: '2027-01-24',
+    link: 'https://www.hzdr.de/db/Cms?pNid=2527&pOid=34484',
+    mode: 'offline',
     place: 'abroad'
   },
   {
