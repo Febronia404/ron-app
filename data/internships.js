@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 21 December 2026: the deadline is the one the
+ * Everything below was checked on 22 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -95,6 +95,15 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Workshop on Scientific Computing and AI 2027',
+    org: 'ICTP and Kuwait University',
+    note: 'Kuwait City, 3-5 April, free, travel grants, for students based in the Arab region',
+    deadline: '2026-12-31',
+    link: 'https://indico.ictp.it/event/11558',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'Partnerships & Regional Platform intern',
     org: 'UNDRR, UN office in Cairo',
     note: 'Cairo, 6 months from February, unpaid, open to all nationalities',
@@ -136,6 +145,15 @@ const INTERNSHIPS = [
     note: 'Remote, 12 weeks from 25 Jan, 20 h/week; needs an MLH hackathon on your record',
     deadline: '2027-01-04',
     link: 'https://fellowship.mlh.com/apply',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Changemakers for Responsible Tech & AI 2027',
+    org: 'ChangemakerXchange',
+    note: 'For young people already building a tech or AI project; online sessions, regional summit, stipend',
+    deadline: '2027-01-06',
+    link: 'https://changemakerxchange.org/ai/',
     mode: 'online',
     place: 'abroad'
   },
@@ -308,6 +326,24 @@ const INTERNSHIPS = [
     deadline: '2027-01-31',
     link: 'https://digitalminds.cam/fellowship/',
     mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Summer school on machine learning and AI engineering 2027',
+    org: 'University of Hildesheim',
+    note: 'Hildesheim, 19-30 July, tuition covered and no fee; travel and stay funded only for partner universities',
+    deadline: '2027-01-31',
+    link: 'https://hi-cs.eu/summer/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'CaMinA computational neuroscience school 2027',
+    org: 'TReND in Africa',
+    note: 'Yaounde, 5-21 July, fully funded travel and housing, open to students based in Africa',
+    deadline: '2027-01-31',
+    link: 'https://trendinafrica.org/trend-camina/',
+    mode: 'offline',
     place: 'abroad'
   },
   {
