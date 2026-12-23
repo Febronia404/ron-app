@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 22 December 2026: the deadline is the one the
+ * Everything below was checked on 23 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -343,6 +343,15 @@ const INTERNSHIPS = [
     note: 'Yaounde, 5-21 July, fully funded travel and housing, open to students based in Africa',
     deadline: '2027-01-31',
     link: 'https://trendinafrica.org/trend-camina/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Summer internship program 2027',
+    org: 'Smithsonian National Air and Space Museum',
+    note: 'Washington DC from 1 June, 8,000 USD stipend, open to non-US citizens; she arranges visa and travel',
+    deadline: '2027-01-31',
+    link: 'https://internships.si.edu/opportunity/summer-internship-program',
     mode: 'offline',
     place: 'abroad'
   },
