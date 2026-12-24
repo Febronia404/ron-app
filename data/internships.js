@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 23 December 2026: the deadline is the one the
+ * Everything below was checked on 24 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -163,6 +163,15 @@ const INTERNSHIPS = [
     note: 'Neuroscience not AI; 8 June-5 Aug in Japan, housing and airfare covered if approved',
     deadline: '2027-01-08',
     link: 'https://cbs.riken.jp/en/summer/apply.html',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'iScholar international summer research 2027',
+    org: 'University of Rochester',
+    note: 'Rochester NY, chemistry labs, CS students accepted; paid with housing and up to 1,250 USD travel',
+    deadline: '2027-01-08',
+    link: 'https://www.sas.rochester.edu/chm/undergraduate/i-scholar.html',
     mode: 'offline',
     place: 'abroad'
   },
@@ -381,6 +390,15 @@ const INTERNSHIPS = [
     link: 'https://bosla-jobs.com/job/internship-program-2369f3d8-c855-40a1-a60b-c09e5dc55d10',
     mode: 'offline',
     place: 'egypt'
+  },
+  {
+    name: 'FuSEP summer research 2027',
+    org: 'USTC',
+    note: 'Hefei, 23 June-30 July, fees and campus housing waived, travel grant for strong applicants; needs two years done',
+    deadline: '2027-03-20',
+    link: 'https://fusep.ustc.edu.cn/fusep/',
+    mode: 'offline',
+    place: 'abroad'
   },
   {
     name: 'AI Engineering Intern',
