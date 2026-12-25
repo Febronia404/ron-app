@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 24 December 2026: the deadline is the one the
+ * Everything below was checked on 25 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -298,6 +298,15 @@ const INTERNSHIPS = [
     note: 'Dresden, physics and radiation labs, helps with housing and part of travel; not AI-specific',
     deadline: '2027-01-24',
     link: 'https://www.hzdr.de/db/Cms?pNid=2527&pOid=34484',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'AI safety research fellowship 2027',
+    org: 'Pivotal Research',
+    note: 'London, 17 May-27 Aug, 15-18k GBP stipend, housing and travel covered; anyone 18+, visa sponsorship not guaranteed',
+    deadline: '2027-01-25',
+    link: 'https://www.pivotal-research.org/fellowships/ai-safety-fellowship',
     mode: 'offline',
     place: 'abroad'
   },
