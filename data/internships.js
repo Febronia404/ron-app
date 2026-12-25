@@ -133,7 +133,7 @@ const INTERNSHIPS = [
   {
     name: 'Residential fellowship 2027',
     org: 'Safe AI Germany',
-    note: 'Berlin or Tubingen, 3,000 EUR a month, no fees; they cannot sponsor a visa',
+    note: 'Berlin or Tubingen, 3,000 EUR a month, no fees; they cannot sponsor a visa; paid',
     deadline: '2027-01-03',
     link: 'https://safeaigermany.org/programmes/residential-fellowship/',
     mode: 'offline',
@@ -178,7 +178,7 @@ const INTERNSHIPS = [
   {
     name: 'Summer 2027 fellowship',
     org: 'MATS',
-    note: 'Berkeley or London, 12 weeks fully funded, AI safety research',
+    note: 'Berkeley or London, 12 weeks fully funded, AI safety research; paid',
     deadline: '2027-01-10',
     link: 'https://www.matsprogram.org/program/summer-2027',
     mode: 'offline',
@@ -196,7 +196,7 @@ const INTERNSHIPS = [
   {
     name: 'Spring 2027 fellowship',
     org: 'SPAR (Kairos)',
-    note: 'Fully remote, AI safety and policy projects, any level',
+    note: 'Fully remote, AI safety and policy projects, any level; unpaid',
     deadline: '2027-01-13',
     link: 'https://spar.kairos-project.org/projects/sp27/',
     mode: 'online',
@@ -205,7 +205,7 @@ const INTERNSHIPS = [
   {
     name: 'Summer research internship 2027',
     org: 'Max Planck Institute for Astronomy',
-    note: 'Heidelberg, up to 3 months, about EUR 1000 a month',
+    note: 'Heidelberg, up to 3 months, about EUR 1000 a month; paid',
     deadline: '2027-01-14',
     link: 'https://www.mpia.de/en/careers/internships/summer',
     mode: 'offline',
@@ -250,7 +250,7 @@ const INTERNSHIPS = [
   {
     name: 'Summer Research Internship 2027',
     org: 'NUS Computing',
-    note: 'Singapore, 10 weeks from May, SGD 5,000 scholarship, find your own housing',
+    note: 'Singapore, 10 weeks from May, SGD 5,000 scholarship, find your own housing; paid',
     deadline: '2027-01-15',
     link: 'https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/',
     mode: 'offline',
@@ -268,7 +268,7 @@ const INTERNSHIPS = [
   {
     name: 'Kupcinet-Getz summer program 2027',
     org: 'Weizmann Institute',
-    note: 'Rehovot, 8 weeks, 1,100 USD stipend, no fees; needs GPA 3.6 out of 4',
+    note: 'Rehovot, 8 weeks, 1,100 USD stipend, no fees; needs GPA 3.6 out of 4; paid',
     deadline: '2027-01-20',
     link: 'https://info.weizmann.ac.il/en/kupcinet-getz-international-summer-program/',
     mode: 'offline',
@@ -286,7 +286,7 @@ const INTERNSHIPS = [
   {
     name: 'Marine & community conservation externship',
     org: 'National Geographic Society x The Nature Conservancy',
-    note: 'Fully remote worldwide, 8 weeks at about 10 hours a week, $500 on completion',
+    note: 'Fully remote worldwide, 8 weeks at about 10 hours a week, $500 on completion; stipend only',
     deadline: '2027-01-24',
     link: 'https://www.afterschoolafrica.com/124103/national-geographic-society/',
     mode: 'online',
@@ -295,7 +295,7 @@ const INTERNSHIPS = [
   {
     name: 'Summer Student Program 2027',
     org: 'HZDR',
-    note: 'Dresden, physics and radiation labs, helps with housing and part of travel; not AI-specific',
+    note: 'Dresden, physics and radiation labs, helps with housing and part of travel; not AI-specific; paid',
     deadline: '2027-01-24',
     link: 'https://www.hzdr.de/db/Cms?pNid=2527&pOid=34484',
     mode: 'offline',
@@ -304,7 +304,7 @@ const INTERNSHIPS = [
   {
     name: 'AI safety research fellowship 2027',
     org: 'Pivotal Research',
-    note: 'London, 17 May-27 Aug, 15-18k GBP stipend, housing and travel covered; anyone 18+, visa sponsorship not guaranteed',
+    note: 'London, 17 May-27 Aug, 15-18k GBP stipend, housing and travel covered; anyone 18+, visa sponsorship not guaranteed; paid',
     deadline: '2027-01-25',
     link: 'https://www.pivotal-research.org/fellowships/ai-safety-fellowship',
     mode: 'offline',
@@ -331,7 +331,7 @@ const INTERNSHIPS = [
   {
     name: 'Summer research programme 2027',
     org: 'ESO',
-    note: 'Garching, 6 weeks, any STEM field, all nationalities, 2 years done',
+    note: 'Garching, 6 weeks, any STEM field, all nationalities, 2 years done; paid',
     deadline: '2027-01-31',
     link: 'https://www.eso.org/sci/meetings/2027/SummerResearch2027/faq.html',
     mode: 'offline',
@@ -340,7 +340,7 @@ const INTERNSHIPS = [
   {
     name: 'Digital Minds Fellowship 2027',
     org: 'Cambridge Digital Minds',
-    note: '12 weeks, remote or in Cambridge, 1,000 GBP a week, no fees, 18 and over',
+    note: '12 weeks, remote or in Cambridge, 1,000 GBP a week, no fees, 18 and over; paid',
     deadline: '2027-01-31',
     link: 'https://digitalminds.cam/fellowship/',
     mode: 'online',
@@ -349,7 +349,7 @@ const INTERNSHIPS = [
   {
     name: 'Summer school on machine learning and AI engineering 2027',
     org: 'University of Hildesheim',
-    note: 'Hildesheim, 19-30 July, tuition covered and no fee; travel and stay funded only for partner universities',
+    note: 'Hildesheim, 19-30 July, tuition covered and no fee; travel and stay funded only for partner universities; unpaid',
     deadline: '2027-01-31',
     link: 'https://hi-cs.eu/summer/',
     mode: 'offline',
@@ -358,7 +358,7 @@ const INTERNSHIPS = [
   {
     name: 'CaMinA computational neuroscience school 2027',
     org: 'TReND in Africa',
-    note: 'Yaounde, 5-21 July, fully funded travel and housing, open to students based in Africa',
+    note: 'Yaounde, 5-21 July, fully funded travel and housing, open to students based in Africa; costs covered',
     deadline: '2027-01-31',
     link: 'https://trendinafrica.org/trend-camina/',
     mode: 'offline',
@@ -367,7 +367,7 @@ const INTERNSHIPS = [
   {
     name: 'Summer internship program 2027',
     org: 'Smithsonian National Air and Space Museum',
-    note: 'Washington DC from 1 June, 8,000 USD stipend, open to non-US citizens; she arranges visa and travel',
+    note: 'Washington DC from 1 June, 8,000 USD stipend, open to non-US citizens; she arranges visa and travel; paid',
     deadline: '2027-01-31',
     link: 'https://internships.si.edu/opportunity/summer-internship-program',
     mode: 'offline',
