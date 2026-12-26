@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 25 December 2026: the deadline is the one the
+ * Everything below was checked on 26 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -185,6 +185,24 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Winter 2027 AI fellowship',
+    org: '3percentclub',
+    note: 'Free six-week AI fellowship, online or in New York, 27 Jan-7 Mar; apply by 10 Jan; unpaid',
+    deadline: '2027-01-10',
+    link: 'https://www.3percentclub.org/winter',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Aspire Leaders Program 2027',
+    org: 'Aspire Institute',
+    note: 'Free online leadership programme for first-generation or low-income students; 10 Jan deadline; unpaid',
+    deadline: '2027-01-10',
+    link: 'https://www.aspireleaders.org/',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
     name: 'Summer School 2027',
     org: 'Vienna BioCenter',
     note: 'Vienna, paid, free housing, travel and visa costs; needs two years done by 30 June',
@@ -302,6 +320,15 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Research fellowship 2027',
+    org: 'Reactorfield',
+    note: 'Ten weeks March-May using frontier AI on a problem from her own field; no fee; aimed at researchers, not beginners; unpaid',
+    deadline: '2027-01-24',
+    link: 'https://reactorfield.com/how-it-works',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
     name: 'AI safety research fellowship 2027',
     org: 'Pivotal Research',
     note: 'London, 17 May-27 Aug, 15-18k GBP stipend, housing and travel covered; anyone 18+, visa sponsorship not guaranteed; paid',
@@ -371,6 +398,15 @@ const INTERNSHIPS = [
     deadline: '2027-01-31',
     link: 'https://internships.si.edu/opportunity/summer-internship-program',
     mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Young Scholars Academy 2027',
+    org: 'Kingsgate Advisors Institute',
+    note: 'Fully funded virtual policy and data programme for young Africans 18-35; not AI-specific; unpaid',
+    deadline: '2027-01-31',
+    link: 'https://kingsgateinstitute.org/ysa-application/',
+    mode: 'online',
     place: 'abroad'
   },
   {
