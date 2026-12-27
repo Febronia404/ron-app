@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 26 December 2026: the deadline is the one the
+ * Everything below was checked on 27 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -120,6 +120,15 @@ const INTERNSHIPS = [
     link: 'https://bosla-jobs.com/job/it-digital-solutions-intern-ab0680e1-51cf-4027-a506-8f18c55cbdfc',
     mode: 'offline',
     place: 'egypt'
+  },
+  {
+    name: 'Policy Fellowship Spring 2027',
+    org: 'Paragon Policy Fellowship',
+    note: 'Remote tech policy projects with state and local governments, 27 Jan-23 Apr; unpaid',
+    deadline: '2027-01-01',
+    link: 'https://www.paragonfellowship.org/students',
+    mode: 'online',
+    place: 'abroad'
   },
   {
     name: 'AI & Data Trainee',
@@ -284,6 +293,15 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Youth Advisory Board 2027',
+    org: 'ITU',
+    note: 'UN advisory board for 18-28s, twelve members, online meetings; unpaid',
+    deadline: '2027-01-15',
+    link: 'https://www.itu.int/en/action/youth/Pages/itu-secretary-generals-youth-advisory-board.aspx',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
     name: 'Kupcinet-Getz summer program 2027',
     org: 'Weizmann Institute',
     note: 'Rehovot, 8 weeks, 1,100 USD stipend, no fees; needs GPA 3.6 out of 4; paid',
@@ -329,12 +347,30 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Deep Field Fellowship 2027',
+    org: 'BlueDot Impact',
+    note: 'Eight weeks in San Francisco, 8 Mar-30 Apr, flights, housing and food covered plus 10,000 USD; 18 and over, undergraduates welcome; paid',
+    deadline: '2027-01-24',
+    link: 'https://bluedot.org/programs/deep-field',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'AI safety research fellowship 2027',
     org: 'Pivotal Research',
     note: 'London, 17 May-27 Aug, 15-18k GBP stipend, housing and travel covered; anyone 18+, visa sponsorship not guaranteed; paid',
     deadline: '2027-01-25',
     link: 'https://www.pivotal-research.org/fellowships/ai-safety-fellowship',
     mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'AI Governance Taskforce Spring 2027',
+    org: 'Arcadia Impact',
+    note: 'Remote AI governance projects, 8 hours a week from 29 Mar; aimed at professionals so a stretch for her; unpaid',
+    deadline: '2027-01-25',
+    link: 'https://www.arcadiaimpact.org/aigt',
+    mode: 'online',
     place: 'abroad'
   },
   {
@@ -406,6 +442,15 @@ const INTERNSHIPS = [
     note: 'Fully funded virtual policy and data programme for young Africans 18-35; not AI-specific; unpaid',
     deadline: '2027-01-31',
     link: 'https://kingsgateinstitute.org/ysa-application/',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'beVisioneers Fellowship 2027/28',
+    org: 'beVisioneers (Mercedes-Benz)',
+    note: 'Twelve-month environmental project fellowship for ages 18-28, starts June, financial aid available; unpaid',
+    deadline: '2027-01-31',
+    link: 'https://applications.bevisioneers.world/courses',
     mode: 'online',
     place: 'abroad'
   },
