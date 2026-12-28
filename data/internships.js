@@ -16,7 +16,7 @@
  * mode and place are what the filter chips use: Online / Offline / Egypt / Abroad.
  * Nearest deadline first; anything within 7 days, or already past, shows in red.
  *
- * Everything below was checked on 27 December 2026: the deadline is the one the
+ * Everything below was checked on 28 December 2026: the deadline is the one the
  * page states, and the link opens the page that deadline comes from. Before
  * adding a new one, open the link and read the deadline there - do not copy a
  * date from a listing site that does not lead back to the programme itself.
@@ -208,6 +208,24 @@ const INTERNSHIPS = [
     note: 'Free online leadership programme for first-generation or low-income students; 10 Jan deadline; unpaid',
     deadline: '2027-01-10',
     link: 'https://www.aspireleaders.org/',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Technical AI Safety course, January cohort',
+    org: 'BlueDot Impact',
+    note: 'Free, online, part-time five hours a week, 18 Jan-28 Feb; apply by 10 Jan; unpaid',
+    deadline: '2027-01-10',
+    link: 'https://bluedot.org/courses/technical-ai-safety',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Frontier AI Governance course, January cohort',
+    org: 'BlueDot Impact',
+    note: 'Free, online intensive, five days 18-23 Jan, about six hours a day; apply by 10 Jan; unpaid',
+    deadline: '2027-01-10',
+    link: 'https://bluedot.org/courses/frontier-ai-governance',
     mode: 'online',
     place: 'abroad'
   },
