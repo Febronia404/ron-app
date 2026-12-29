@@ -401,6 +401,24 @@ const INTERNSHIPS = [
     place: 'egypt'
   },
   {
+    name: 'FY2027 internship programme',
+    org: 'National Institute for Materials Science (NIMS)',
+    note: 'Tsukuba, up to 90 days, daily allowance and housing, airfare help for undergraduates, needs a host researcher first; paid',
+    deadline: '2027-01-29',
+    link: 'https://www.nims.go.jp/eng/hr-development/internship.html',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'NeuroData AI Summer School 2027',
+    org: 'HHMI Janelia Research Campus',
+    note: '19-24 July in Virginia, no fee, room and board, up to 550 USD travel; aimed at PhD students, advanced undergrads considered; funded',
+    deadline: '2027-01-29',
+    link: 'https://neurodata-ai.org/apply/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'AI workflow automation internship',
     org: 'Boost My Business AI Innovation',
     note: 'Dubai, paid, 6-12 weeks hybrid, small firm',
@@ -473,11 +491,29 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'PIBBSS Summer Fellowship 2027',
+    org: 'Principles of Intelligence (PIBBSS)',
+    note: 'June-September, Singapore or London, 4,000 USD a month, no PhD needed but most fellows are PhD-level; paid',
+    deadline: '2027-01-31',
+    link: 'https://princint.ai/programs/fellowship/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'Summer Undergraduate Research Fellowship 2027',
     org: 'Rockefeller University',
     note: 'New York, 10 weeks, paid, international students eligible',
     deadline: '2027-02-01',
     link: 'https://www.rockefeller.edu/education-and-training/surf/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Research Experience in AI Safety and Security 2027',
+    org: 'University of Birmingham',
+    note: '8 weeks in summer 2027, 8 places with the fee waived, travel and living costs yours, second year and up; funded place only',
+    deadline: '2027-02-15',
+    link: 'https://aiverification.io/summer/',
     mode: 'offline',
     place: 'abroad'
   },
