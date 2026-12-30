@@ -248,6 +248,15 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'TelcoRetrieve Challenge',
+    org: 'ITU, GSMA and ETSI (on Zindi)',
+    note: 'Online LLM challenge, open to all, free to enter, 25,000 EUR prize pool, final submission 13 January; unpaid',
+    deadline: '2027-01-13',
+    link: 'https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
     name: 'Summer research internship 2027',
     org: 'Max Planck Institute for Astronomy',
     note: 'Heidelberg, up to 3 months, about EUR 1000 a month; paid',
@@ -317,6 +326,15 @@ const INTERNSHIPS = [
     deadline: '2027-01-15',
     link: 'https://www.itu.int/en/action/youth/Pages/itu-secretary-generals-youth-advisory-board.aspx',
     mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'SoC Summer Research Internship 2027',
+    org: 'National University of Singapore, School of Computing',
+    note: 'Singapore, 10 weeks, SGD 500 a week, open to all countries with priority to underrepresented ones; paid',
+    deadline: '2027-01-15',
+    link: 'https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/',
+    mode: 'offline',
     place: 'abroad'
   },
   {
@@ -509,11 +527,29 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'AI Agents for RAN Challenge',
+    org: 'ITU and Huawei (on Zindi)',
+    note: 'Online data challenge, open to all, free to enter, teams of up to 4, 30,000 EUR prize pool; unpaid',
+    deadline: '2027-02-05',
+    link: 'https://zindi.world/competitions/ai-agents-for-ran-challenge',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
     name: 'Research Experience in AI Safety and Security 2027',
     org: 'University of Birmingham',
     note: '8 weeks in summer 2027, 8 places with the fee waived, travel and living costs yours, second year and up; funded place only',
     deadline: '2027-02-15',
     link: 'https://aiverification.io/summer/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Millennium Fellowship 2027',
+    org: 'FutureHouse',
+    note: 'Full-time research fellowship, 250,000 USD a year, open to any career stage, a long shot for a second-year student; paid',
+    deadline: '2027-02-19',
+    link: 'https://www.futurehouse.org/fellowship/apply',
     mode: 'offline',
     place: 'abroad'
   },
