@@ -158,6 +158,15 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Agent Harness Challenge on Physical-Engineering Last Exam',
+    org: 'Google Research and Kaggle',
+    note: 'Online competition, build an engineering agent, free to enter, open to all; unpaid',
+    deadline: '2027-01-05',
+    link: 'https://www.kaggle.com/competitions/physical-engineerings-last-exam',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
     name: 'Changemakers for Responsible Tech & AI 2027',
     org: 'ChangemakerXchange',
     note: 'For young people already building a tech or AI project; online sessions, regional summit, stipend',
@@ -230,12 +239,30 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Global AI Innovation Challenge 2027',
+    org: 'Davos AI',
+    note: 'Online, free entry, 30,000 USD prizes, ideas, prototypes or startups, final pitches 19-20 January; unpaid',
+    deadline: '2027-01-10',
+    link: 'https://davosai.org/challenge',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
     name: 'Summer School 2027',
     org: 'Vienna BioCenter',
     note: 'Vienna, paid, free housing, travel and visa costs; needs two years done by 30 June',
     deadline: '2027-01-11',
     link: 'https://training.vbc.ac.at/how-to-apply/',
     mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'GreenMind Sustainable AI Hackathon 2.0',
+    org: 'Green Computing Foundation',
+    note: 'Global online stages, proposals due 11 January, 150,000 INR in awards, no fee stated; unpaid',
+    deadline: '2027-01-11',
+    link: 'https://greencomputingfoundation.org/greenmind-hackathon/',
+    mode: 'online',
     place: 'abroad'
   },
   {
