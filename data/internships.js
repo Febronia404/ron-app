@@ -266,6 +266,24 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'Global UGRAD 2027-2028',
+    org: 'U.S. Department of State (U.S. Embassy Cairo)',
+    note: 'One semester at a US university, fully funded, Egyptian citizens 18 and over, computer science and data science are listed as eligible fields; paid',
+    deadline: '2027-01-11',
+    link: 'https://eg.usembassy.gov/education/exchange-opportunities/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'IMPRS Student Summer Research Internships 2027',
+    org: 'Max Planck Institute (Dresden)',
+    note: 'Dresden, about EUR 1000 a month plus travel, visa and housing help, bachelor students with four semesters done; paid',
+    deadline: '2027-01-12',
+    link: 'https://imprs.mpi-cbg.de/3768/Internships',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'Spring 2027 fellowship',
     org: 'SPAR (Kairos)',
     note: 'Fully remote, AI safety and policy projects, any level; unpaid',
@@ -281,6 +299,15 @@ const INTERNSHIPS = [
     deadline: '2027-01-13',
     link: 'https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge',
     mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'Undergraduate Complexity Research 2027',
+    org: 'Santa Fe Institute',
+    note: 'Santa Fe, 10 weeks 30 May to 7 August, 7,000 USD stipend, housing, meals and travel covered; paid',
+    deadline: '2027-01-13',
+    link: 'https://www.santafe.edu/engage/learn/programs/undergraduate-complexity-research',
+    mode: 'offline',
     place: 'abroad'
   },
   {
@@ -379,6 +406,15 @@ const INTERNSHIPS = [
     note: 'Geneva, 2 months, paid, fully on-site, computing projects',
     deadline: '2027-01-21',
     link: 'https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Albright Study of the U.S. Institute on Economic Prosperity and Growth',
+    org: 'U.S. Department of State (U.S. Embassy Cairo)',
+    note: 'Five weeks in the US, fully funded, Egyptian citizens 18 to 25, one semester done and one left after summer 2027; paid',
+    deadline: '2027-01-21',
+    link: 'https://eg.usembassy.gov/education/exchange-opportunities/',
     mode: 'offline',
     place: 'abroad'
   },
@@ -559,6 +595,15 @@ const INTERNSHIPS = [
     note: 'Online data challenge, open to all, free to enter, teams of up to 4, 30,000 EUR prize pool; unpaid',
     deadline: '2027-02-05',
     link: 'https://zindi.world/competitions/ai-agents-for-ran-challenge',
+    mode: 'online',
+    place: 'abroad'
+  },
+  {
+    name: 'AMD Global Physical AI Behavioral Safety Challenge',
+    org: 'AMD and Zindi',
+    note: 'Online, open to all, free to enter, 10,000 USD prizes, phase one closes 14 February; unpaid',
+    deadline: '2027-02-14',
+    link: 'https://zindi.world/competitions/amd-global-physical-ai-safety-challenge',
     mode: 'online',
     place: 'abroad'
   },
