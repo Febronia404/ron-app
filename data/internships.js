@@ -581,6 +581,24 @@ const INTERNSHIPS = [
     place: 'abroad'
   },
   {
+    name: 'International Summer Student Program 2027',
+    org: 'GSI Helmholtz Centre for Heavy Ion Research (GSI-FAIR)',
+    note: 'Darmstadt, 26 July to 16 September, accelerator lab work for advanced undergraduates, help with accommodation and part of travel; stipend only',
+    deadline: '2027-01-31',
+    link: 'https://theory.gsi.de/stud-pro/',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
+    name: 'Summer Student Programme 2027',
+    org: 'Paul Scherrer Institute (PSI)',
+    note: 'Villigen, 8 to 12 weeks from 5 July, living costs covered, Swiss visa rules need the internship to count as compulsory for her degree; paid',
+    deadline: '2027-01-31',
+    link: 'https://www.psi.ch/en/summerstudents',
+    mode: 'offline',
+    place: 'abroad'
+  },
+  {
     name: 'Summer Undergraduate Research Fellowship 2027',
     org: 'Rockefeller University',
     note: 'New York, 10 weeks, paid, international students eligible',
